@@ -36,17 +36,17 @@ const variantStyles: Record<
   { container: string; iconColor: string; label: string }
 > = {
   success: {
-    container: 'border-emerald-deep/30 bg-ivory text-charcoal',
+    container: 'glass-surface-strong border-emerald-deep/30 text-charcoal',
     iconColor: 'text-emerald-deep',
     label: 'Berhasil',
   },
   info: {
-    container: 'border-gold-ink/35 bg-ivory text-charcoal',
+    container: 'glass-surface-strong border-gold-ink/35 text-charcoal',
     iconColor: 'text-gold-ink',
     label: 'Informasi',
   },
   error: {
-    container: 'border-red-700/40 bg-ivory text-charcoal',
+    container: 'glass-surface-strong border-red-700/40 text-charcoal',
     iconColor: 'text-red-700',
     label: 'Perhatian',
   },

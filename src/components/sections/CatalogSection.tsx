@@ -96,7 +96,7 @@ export function CatalogSection() {
         <div
           role="tablist"
           aria-label="Filter kategori acara"
-          className="mt-8 inline-flex max-w-full flex-wrap gap-1.5 rounded-lg border border-border-subtle bg-ivory-surface p-1.5"
+          className="glass-pill-tab mt-8 inline-flex max-w-full flex-wrap gap-1.5 rounded-xl p-1.5"
         >
           {catalogCategories.map((category) => {
             const isActive = activeCategory === category;
@@ -163,7 +163,7 @@ export function CatalogSection() {
             {filteredProducts.map((product, index) => (
               <article
                 key={product.id}
-                className="group flex flex-col overflow-hidden rounded-lg border border-border-subtle bg-ivory transition-all duration-300 hover:-translate-y-1 hover:border-emerald-deep/40 hover:shadow-md"
+                className="glass-surface group flex flex-col overflow-hidden rounded-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
               >
                 <button
                   type="button"
@@ -179,10 +179,10 @@ export function CatalogSection() {
                     height={675}
                     hoverScale
                   />
-                  <span className="absolute top-3 left-3 rounded bg-emerald-deep px-2.5 py-1 text-xs font-semibold text-ivory">
+                  <span className="glass-emerald absolute top-3 left-3 rounded-md px-2.5 py-1 text-xs font-semibold text-ivory">
                     {product.boardType}
                   </span>
-                  <span className="absolute right-3 bottom-3 inline-flex items-center gap-1 rounded bg-charcoal/85 px-2.5 py-1 text-xs font-medium text-ivory opacity-95 transition-opacity sm:opacity-0 sm:group-hover:opacity-100">
+                  <span className="absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-md border border-white/20 bg-charcoal/80 px-2.5 py-1 text-xs font-medium text-ivory opacity-95 backdrop-blur-md transition-opacity sm:opacity-0 sm:group-hover:opacity-100">
                     <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
                     Perbesar
                   </span>
@@ -236,7 +236,7 @@ export function CatalogSection() {
                       type="button"
                       onClick={() => setLightboxIndex(index)}
                       aria-label={`Lihat pratinjau ${product.name}`}
-                      className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-border-control bg-ivory text-emerald-deep transition-colors hover:bg-ivory-surface"
+                      className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-border-control bg-ivory/75 text-emerald-deep transition-colors hover:bg-ivory"
                     >
                       <Maximize2 className="h-4 w-4" aria-hidden="true" />
                     </button>

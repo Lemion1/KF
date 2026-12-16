@@ -13,7 +13,7 @@ export function FloatingConversionControls() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat Admin 24 Jam via WhatsApp"
-          className="focus-on-dark inline-flex h-14 items-center gap-2.5 rounded-full border border-gold/50 bg-emerald-deep px-5 text-sm font-semibold text-ivory shadow-lg transition-transform duration-200 hover:-translate-y-0.5 hover:bg-emerald-hover"
+          className="focus-on-dark glass-emerald inline-flex h-14 items-center gap-2.5 rounded-full px-5 text-sm font-semibold text-ivory transition-transform duration-200 hover:-translate-y-0.5"
         >
           <MessageCircle className="h-5 w-5 text-gold" aria-hidden="true" />
           <span>Chat Admin 24 Jam</span>
@@ -23,7 +23,7 @@ export function FloatingConversionControls() {
       <div
         role="region"
         aria-label="Aksi cepat pemesanan seluler"
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-border-subtle bg-ivory px-3 py-2.5 shadow-[0_-4px_16px_rgba(20,54,43,0.08)] md:hidden"
+        className="glass-surface-strong fixed inset-x-0 bottom-0 z-40 border-t px-3 py-2.5 shadow-[0_-4px_16px_rgba(20,54,43,0.1)] md:hidden"
       >
         <div className="grid grid-cols-2 gap-2.5">
           <a
@@ -32,7 +32,7 @@ export function FloatingConversionControls() {
               e.preventDefault();
               scrollTo('#katalog', { offset: -76 });
             }}
-            className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-border-control bg-ivory px-3 py-2.5 text-sm font-semibold text-emerald-deep transition-colors hover:bg-ivory-surface"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-border-control bg-ivory/80 px-3 py-2.5 text-sm font-semibold text-emerald-deep transition-colors hover:bg-white"
           >
             Lihat Katalog
           </a>

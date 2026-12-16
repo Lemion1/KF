@@ -133,9 +133,9 @@ export function LightboxModal({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: shouldReduceMotion ? 0 : 0.2 }}
-          className="fixed inset-0 z-50 flex flex-col bg-charcoal/95 text-ivory"
+          className="fixed inset-0 z-50 flex flex-col bg-charcoal/88 text-ivory backdrop-blur-lg"
         >
-          <div className="flex items-center justify-between gap-4 border-b border-ivory/15 px-4 py-3 sm:px-6">
+          <div className="flex items-center justify-between gap-4 border-b border-ivory/15 bg-charcoal/65 px-4 py-3 backdrop-blur-md sm:px-6">
             <div className="min-w-0">
               <span className="text-xs font-semibold text-gold">{activeItem.category}</span>
               <p className="text-xs text-ivory/75">
@@ -221,7 +221,7 @@ export function LightboxModal({
             )}
           </div>
 
-          <div className="border-t border-ivory/15 bg-charcoal px-4 py-4 sm:px-6">
+          <div className="border-t border-ivory/15 bg-charcoal/70 px-4 py-4 backdrop-blur-md sm:px-6">
             <div className="mx-auto flex max-w-5xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="min-w-0">
                 <h3 className="font-serif text-lg font-semibold text-ivory">

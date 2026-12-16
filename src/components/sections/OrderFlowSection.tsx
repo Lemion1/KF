@@ -93,9 +93,25 @@ export function OrderFlowSection() {
       id="cara-pesan"
       ref={sectionRef}
       aria-labelledby="cara-pesan-heading"
-      className="scroll-mt-20 bg-emerald-deep py-16 text-ivory md:py-24"
+      className="relative scroll-mt-20 overflow-hidden bg-emerald-deep py-16 text-ivory md:py-24"
     >
-      <div className="mx-auto max-w-6xl px-5">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 -right-24 h-96 w-96 rounded-full opacity-35"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(200, 162, 82, 0.35) 0%, rgba(200, 162, 82, 0) 70%)',
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-24 -left-20 h-96 w-96 rounded-full opacity-35"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(250, 249, 246, 0.16) 0%, rgba(250, 249, 246, 0) 70%)',
+        }}
+      />
+      <div className="relative z-10 mx-auto max-w-6xl px-5">
         <div className="max-w-2xl">
           <p className="text-sm font-semibold text-gold">Cara Pemesanan</p>
           <h2
@@ -116,13 +132,13 @@ export function OrderFlowSection() {
             return (
               <li
                 key={step.number}
-                className="relative flex flex-col rounded-lg border border-gold/25 bg-[#102C23] p-6"
+                className="glass-dark-card relative flex flex-col rounded-xl p-6"
               >
                 <div className="flex items-center justify-between gap-3">
                   <span className="font-serif text-lg font-semibold text-gold">
                     Langkah {step.number}
                   </span>
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-gold/30 bg-emerald-deep text-gold">
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-gold/35 bg-white/10 text-gold">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
                 </div>

@@ -83,7 +83,7 @@ export function TestimonialsSection() {
             </p>
           </div>
 
-          <div className="flex flex-col gap-3 rounded-lg border border-gold/30 bg-emerald-deep px-5 py-4 text-ivory sm:flex-row sm:items-center sm:gap-5">
+          <div className="glass-emerald flex flex-col gap-3 rounded-xl px-5 py-4 text-ivory sm:flex-row sm:items-center sm:gap-5">
             <div>
               <div className="flex items-center gap-2">
                 <div className="flex items-center gap-0.5" aria-hidden="true">
@@ -122,7 +122,7 @@ export function TestimonialsSection() {
               type="button"
               onClick={handlePrev}
               aria-label="Ulasan sebelumnya"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-border-control bg-ivory text-emerald-deep transition-colors hover:bg-ivory-surface"
+              className="glass-surface inline-flex h-11 w-11 items-center justify-center rounded-md text-emerald-deep transition-colors hover:bg-white/90"
             >
               <ChevronLeft className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -131,7 +131,7 @@ export function TestimonialsSection() {
               type="button"
               onClick={handleNext}
               aria-label="Ulasan berikutnya"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-border-control bg-ivory text-emerald-deep transition-colors hover:bg-ivory-surface"
+              className="glass-surface inline-flex h-11 w-11 items-center justify-center rounded-md text-emerald-deep transition-colors hover:bg-white/90"
             >
               <ChevronRight className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -141,7 +141,7 @@ export function TestimonialsSection() {
               onClick={toggleAutoplay}
               aria-pressed={isAutoplayPaused}
               aria-label={isAutoplayPaused ? 'Jalankan slide otomatis' : 'Jeda slide otomatis'}
-              className="inline-flex h-11 items-center gap-1.5 rounded-md border border-border-control bg-ivory px-3 text-xs font-semibold text-emerald-deep transition-colors hover:bg-ivory-surface"
+              className="glass-surface inline-flex h-11 items-center gap-1.5 rounded-md px-3 text-xs font-semibold text-emerald-deep transition-colors hover:bg-white/90"
             >
               {isAutoplayPaused ? (
                 <>
@@ -171,7 +171,7 @@ export function TestimonialsSection() {
                 key={slot.id}
                 className="min-w-0 flex-[0_0_100%] pl-5 sm:flex-[0_0_50%] lg:flex-[0_0_33.333%]"
               >
-                <article className="flex h-full flex-col justify-between rounded-lg border border-border-subtle bg-ivory p-6">
+                <article className="glass-surface flex h-full flex-col justify-between rounded-xl p-6">
                   <div>
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-0.5" aria-hidden="true">

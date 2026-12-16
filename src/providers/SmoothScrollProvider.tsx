@@ -32,6 +32,8 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
       return;
     }
 
+    let isMounted = true;
+
     const lenis = new Lenis({
       duration: 1.1,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -49,7 +51,15 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
     gsap.ticker.add(onTick);
     gsap.ticker.lagSmoothing(0);
 
+    document.fonts?.ready.then(() => {
+      if (isMounted) {
+        ScrollTrigger.refresh();
+      }
+    });
+
     return () => {
+      isMounted = false;
+      lenis.off('scroll', ScrollTrigger.update);
       gsap.ticker.remove(onTick);
       lenis.destroy();
       lenisRef.current = null;

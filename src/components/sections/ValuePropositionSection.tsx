@@ -105,7 +105,7 @@ export function ValuePropositionSection() {
             dengan kontrol mutu langsung sebelum armada berangkat ke lokasi acara Anda di Pekanbaru.
           </p>
 
-          <div className="mt-8 rounded-lg border border-gold/30 bg-emerald-deep p-6 text-ivory">
+          <div className="glass-emerald mt-8 rounded-xl p-6 text-ivory">
             <div className="flex items-center gap-3">
               <div className="flex items-center gap-1" aria-hidden="true">
                 {Array.from({ length: 5 }).map((_, index) => (
@@ -139,20 +139,17 @@ export function ValuePropositionSection() {
           </div>
         </div>
 
-        <ol
-          ref={listRef}
-          className="divide-y divide-border-subtle border-y border-border-subtle lg:col-span-7"
-        >
+        <ol ref={listRef} className="space-y-4 lg:col-span-7">
           {valueItems.map((item) => {
             const Icon = item.icon;
             return (
-              <li key={item.number} className="py-7">
+              <li key={item.number} className="glass-surface rounded-xl p-5 sm:p-6">
                 <div className="flex items-start gap-4 sm:gap-6">
                   <div className="flex shrink-0 flex-col items-center gap-2 pt-1">
                     <span className="font-serif text-sm font-semibold text-gold-ink">
                       {item.number}
                     </span>
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border-subtle bg-ivory-surface text-emerald-deep">
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/75 bg-ivory/75 text-emerald-deep shadow-xs">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </span>
                   </div>

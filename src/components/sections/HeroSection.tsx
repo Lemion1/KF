@@ -147,7 +147,7 @@ export function HeroSection() {
               </MagneticButton>
             </div>
 
-            <dl className="mt-10 grid grid-cols-1 gap-5 border-t border-border-subtle pt-6 sm:grid-cols-3">
+            <dl className="glass-surface mt-10 grid grid-cols-1 gap-5 rounded-xl p-5 sm:grid-cols-3">
               <div>
                 <dt className="text-xs font-medium text-charcoal-muted">Reputasi Google Maps</dt>
                 <dd className="mt-1">
@@ -181,7 +181,7 @@ export function HeroSection() {
 
         <div className="lg:col-span-5">
           <div className="relative">
-            <div ref={parallaxRef} className="will-change-transform">
+            <div ref={parallaxRef} className="glass-surface rounded-xl p-2.5 will-change-transform">
               <SmartImage
                 src={HERO_IMAGE_URL}
                 alt="Rangkaian papan bunga ucapan acara di Pekanbaru oleh Kaciow Florist"
@@ -189,11 +189,11 @@ export function HeroSection() {
                 width={800}
                 height={1000}
                 priority
-                className="rounded-lg border border-border-subtle"
+                className="rounded-lg"
               />
             </div>
 
-            <div className="relative mt-4 rounded-lg border border-gold/40 bg-emerald-deep px-5 py-4 text-ivory shadow-lg sm:absolute sm:-bottom-5 sm:-left-6 sm:mt-0 sm:max-w-xs">
+            <div className="glass-emerald relative mt-4 rounded-xl px-5 py-4 text-ivory sm:absolute sm:-bottom-5 sm:-left-6 sm:mt-0 sm:max-w-xs">
               <p className="text-xs font-semibold text-gold">Jaminan Kaciow Florist</p>
               <p className="mt-1 font-serif text-base font-semibold text-ivory">
                 Bukti Foto Hasil Jadi & Terpasang

@@ -73,7 +73,7 @@ export function GallerySection() {
                 type="button"
                 onClick={() => setActiveIndex(index)}
                 aria-label={`Buka pratinjau ${item.title} (${item.stage})`}
-                className="group block w-full overflow-hidden rounded-lg border border-border-subtle bg-ivory text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-deep/40 hover:shadow-md"
+                className="glass-surface group block w-full overflow-hidden rounded-xl text-left transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg"
               >
                 <div className="relative">
                   <SmartImage
@@ -84,7 +84,7 @@ export function GallerySection() {
                     height={heightMap[item.aspect]}
                     hoverScale
                   />
-                  <span className="absolute right-3 bottom-3 inline-flex items-center gap-1 rounded bg-charcoal/85 px-2.5 py-1 text-xs font-medium text-ivory opacity-95 transition-opacity sm:opacity-0 sm:group-hover:opacity-100">
+                  <span className="absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-md border border-white/20 bg-charcoal/80 px-2.5 py-1 text-xs font-medium text-ivory opacity-95 backdrop-blur-md transition-opacity sm:opacity-0 sm:group-hover:opacity-100">
                     <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
                     Lihat Foto
                   </span>

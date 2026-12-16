@@ -103,13 +103,13 @@ export function WhatsAppOrderFormSection() {
   };
 
   const inputBaseClass =
-    'mt-1.5 block w-full rounded-md border border-border-control bg-ivory px-3.5 py-2.5 text-sm text-charcoal placeholder:text-charcoal-muted/80 transition-colors focus:border-emerald-deep';
+    'glass-input mt-1.5 block w-full rounded-md px-3.5 py-2.5 text-sm text-charcoal placeholder:text-charcoal-muted/85 transition-colors focus:border-emerald-deep focus:bg-white/95';
 
   return (
     <section
       id="form-pesan"
       aria-labelledby="form-pesan-heading"
-      className="scroll-mt-20 border-y border-border-subtle bg-ivory-surface/75 py-16 md:py-24"
+      className="scroll-mt-20 border-y border-border-subtle/70 py-16 md:py-24"
     >
       <div className="mx-auto grid max-w-6xl items-start gap-10 px-5 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-5">
@@ -142,7 +142,7 @@ export function WhatsAppOrderFormSection() {
           </ul>
         </div>
 
-        <div className="rounded-lg border border-border-subtle bg-ivory p-6 shadow-sm sm:p-8 lg:col-span-7">
+        <div className="glass-surface rounded-xl p-6 sm:p-8 lg:col-span-7">
           <form noValidate onSubmit={handleSubmit} className="space-y-5">
             <div className="grid gap-5 sm:grid-cols-2">
               <div>

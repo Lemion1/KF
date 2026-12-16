@@ -58,10 +58,8 @@ export function Navbar() {
   return (
     <>
       <header
-        className={`sticky top-0 z-30 transition-colors duration-300 ${
-          isScrolled
-            ? 'border-b border-border-subtle bg-ivory/85 backdrop-blur-md'
-            : 'border-b border-transparent bg-ivory'
+        className={`glass-surface-strong sticky top-0 z-30 border-b transition-all duration-300 ${
+          isScrolled ? 'border-emerald-deep/15 shadow-sm' : 'border-white/60'
         }`}
       >
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
@@ -172,7 +170,7 @@ export function Navbar() {
                 setIsOpen(false);
                 triggerRef.current?.focus();
               }}
-              className="fixed inset-0 bg-charcoal/45"
+              className="fixed inset-0 bg-charcoal/45 backdrop-blur-sm"
             />
 
             <motion.div
@@ -187,7 +185,7 @@ export function Navbar() {
                 duration: shouldReduceMotion ? 0 : 0.25,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="fixed inset-y-0 right-0 flex w-full max-w-xs flex-col justify-between border-l border-border-subtle bg-ivory p-5 shadow-2xl"
+              className="glass-surface-strong fixed inset-y-0 right-0 flex w-full max-w-xs flex-col justify-between border-l p-5 shadow-2xl"
             >
               <div>
                 <div className="flex items-center justify-between border-b border-border-subtle pb-4">

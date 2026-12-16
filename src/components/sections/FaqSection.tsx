@@ -33,14 +33,14 @@ export function FaqSection() {
             href={buildGeneralInquiryUrl('Tanya FAQ')}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-md border border-border-control bg-ivory px-4 py-2.5 text-sm font-semibold text-emerald-deep transition-colors hover:bg-ivory-surface"
+            className="glass-surface mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-md px-4 py-2.5 text-sm font-semibold text-emerald-deep transition-colors hover:bg-white/90"
           >
             <MessageCircle className="h-4 w-4" aria-hidden="true" />
             Tanya Langsung Admin ({siteConfig.whatsapp.display})
           </a>
         </div>
 
-        <div className="divide-y divide-border-subtle border-y border-border-subtle lg:col-span-8">
+        <div className="glass-surface divide-y divide-border-subtle/80 rounded-xl px-5 sm:px-7 lg:col-span-8">
           {faqItems.map((item) => {
             const isOpen = openId === item.id;
             const buttonId = `faq-btn-${item.id}`;
