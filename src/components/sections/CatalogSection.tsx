@@ -1,0 +1,259 @@
+import { useEffect, useMemo, useState } from 'react';
+import { useAutoAnimate } from '@formkit/auto-animate/react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { Maximize2, MessageCircle } from 'lucide-react';
+import {
+  catalogCategories,
+  catalogProducts,
+  type EventCategory,
+} from '../../data/catalog';
+import { buildProductOrderUrl } from '../../utils/whatsapp';
+import { LightboxModal, type LightboxImageItem } from '../ui/LightboxModal';
+import { SmartImage } from '../ui/SmartImage';
+
+type FilterTab = 'Semua' | EventCategory;
+
+export function CatalogSection() {
+  const [activeCategory, setActiveCategory] = useState<FilterTab>('Semua');
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const shouldReduceMotion = useReducedMotion();
+  const [gridRef, enableAnimations] = useAutoAnimate<HTMLDivElement>({
+    duration: 280,
+    easing: 'ease-out',
+  });
+
+  useEffect(() => {
+    enableAnimations(!shouldReduceMotion);
+  }, [enableAnimations, shouldReduceMotion]);
+
+  const categoryCounts = useMemo(() => {
+    const counts: Record<FilterTab, number> = {
+      Semua: catalogProducts.length,
+      Wedding: 0,
+      'Grand Opening': 0,
+      'Duka Cita': 0,
+      Wisuda: 0,
+    };
+
+    catalogProducts.forEach((item) => {
+      counts[item.category] += 1;
+    });
+
+    return counts;
+  }, []);
+
+  const filteredProducts = useMemo(() => {
+    if (activeCategory === 'Semua') {
+      return catalogProducts;
+    }
+    return catalogProducts.filter((product) => product.category === activeCategory);
+  }, [activeCategory]);
+
+  const lightboxItems = useMemo<LightboxImageItem[]>(
+    () =>
+      filteredProducts.map((product) => ({
+        id: product.id,
+        src: product.image,
+        alt: product.alt,
+        title: `${product.name} (${product.code})`,
+        category: `${product.category} • ${product.boardType}`,
+        subtitle: `Ukuran ${product.dimensions} | ${product.priceRange}`,
+        caption: product.summary,
+        ctaUrl: buildProductOrderUrl(product),
+        ctaLabel: 'Pesan Model Ini via WA',
+      })),
+    [filteredProducts],
+  );
+
+  return (
+    <section
+      id="katalog"
+      aria-labelledby="katalog-heading"
+      className="scroll-mt-20 border-t border-border-subtle py-16 md:py-24"
+    >
+      <div className="mx-auto max-w-6xl px-5">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-2xl">
+            <p className="text-sm font-semibold text-gold-ink">Katalog Papan Bunga</p>
+            <h2
+              id="katalog-heading"
+              className="mt-2 font-serif text-3xl leading-tight font-semibold text-charcoal sm:text-4xl"
+            >
+              Pilih Format Papan Sesuai Kebutuhan Acara
+            </h2>
+            <p className="mt-3 text-base leading-relaxed text-charcoal-muted">
+              Tersedia Papan Single, Gandeng 2, dan Gandeng 3 dengan warna serta logo instansi
+              yang dapat disesuaikan. Klik foto untuk melihat ukuran penuh atau pesan langsung
+              lewat WhatsApp.
+            </p>
+          </div>
+
+          <p className="text-xs font-medium text-charcoal-muted">
+            Catatan: harga yang tertera merupakan estimasi awal dan dapat dikonfirmasi ke admin WA.
+          </p>
+        </div>
+
+        <div
+          role="tablist"
+          aria-label="Filter kategori acara"
+          className="mt-8 inline-flex max-w-full flex-wrap gap-1.5 rounded-lg border border-border-subtle bg-ivory-surface p-1.5"
+        >
+          {catalogCategories.map((category) => {
+            const isActive = activeCategory === category;
+            return (
+              <button
+                key={category}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => {
+                  setActiveCategory(category);
+                  setLightboxIndex(null);
+                }}
+                className={`relative inline-flex min-h-[44px] items-center justify-center rounded-md px-4 py-2 text-sm font-semibold transition-colors ${
+                  isActive ? 'text-ivory' : 'text-charcoal hover:text-emerald-deep'
+                }`}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="catalog-active-tab"
+                    transition={
+                      shouldReduceMotion
+                        ? { duration: 0 }
+                        : { type: 'spring', stiffness: 420, damping: 34 }
+                    }
+                    className="absolute inset-0 rounded-md bg-emerald-deep"
+                    aria-hidden="true"
+                  />
+                )}
+                <span className="relative z-10 flex items-center gap-1.5">
+                  <span>{category}</span>
+                  <span
+                    className={`text-xs ${
+                      isActive ? 'text-gold' : 'text-charcoal-muted'
+                    }`}
+                  >
+                    ({categoryCounts[category]})
+                  </span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {filteredProducts.length === 0 ? (
+          <div className="mt-8 rounded-lg border border-border-subtle bg-ivory-surface p-8 text-center">
+            <p className="font-serif text-xl font-semibold text-charcoal">
+              Belum ada model pada kategori ini.
+            </p>
+            <p className="mt-2 text-sm text-charcoal-muted">
+              Silakan tampilkan semua model papan bunga atau hubungi admin WhatsApp untuk desain
+              custom.
+            </p>
+            <button
+              type="button"
+              onClick={() => setActiveCategory('Semua')}
+              className="mt-5 inline-flex min-h-[44px] items-center justify-center rounded-md bg-emerald-deep px-5 py-2.5 text-sm font-semibold text-ivory transition-colors hover:bg-emerald-hover"
+            >
+              Tampilkan Semua Produk
+            </button>
+          </div>
+        ) : (
+          <div ref={gridRef} className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {filteredProducts.map((product, index) => (
+              <article
+                key={product.id}
+                className="group flex flex-col overflow-hidden rounded-lg border border-border-subtle bg-ivory transition-all duration-300 hover:-translate-y-1 hover:border-emerald-deep/40 hover:shadow-md"
+              >
+                <button
+                  type="button"
+                  onClick={() => setLightboxIndex(index)}
+                  aria-label={`Perbesar foto ${product.name} (${product.code})`}
+                  className="relative block w-full overflow-hidden text-left"
+                >
+                  <SmartImage
+                    src={product.image}
+                    alt={product.alt}
+                    aspectClass="aspect-[4/3]"
+                    width={900}
+                    height={675}
+                    hoverScale
+                  />
+                  <span className="absolute top-3 left-3 rounded bg-emerald-deep px-2.5 py-1 text-xs font-semibold text-ivory">
+                    {product.boardType}
+                  </span>
+                  <span className="absolute right-3 bottom-3 inline-flex items-center gap-1 rounded bg-charcoal/85 px-2.5 py-1 text-xs font-medium text-ivory opacity-95 transition-opacity sm:opacity-0 sm:group-hover:opacity-100">
+                    <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
+                    Perbesar
+                  </span>
+                </button>
+
+                <div className="flex flex-1 flex-col p-5">
+                  <div className="flex items-center justify-between gap-2 text-xs">
+                    <span className="font-semibold text-gold-ink">{product.code}</span>
+                    <span className="font-medium text-charcoal-muted">{product.category}</span>
+                  </div>
+
+                  <h3 className="mt-1.5 font-serif text-xl font-semibold text-charcoal">
+                    {product.name}
+                  </h3>
+
+                  <p className="mt-2 text-sm leading-relaxed text-charcoal-muted">
+                    {product.summary}
+                  </p>
+
+                  <dl className="mt-4 flex flex-wrap items-center justify-between gap-2 border-y border-border-subtle py-2.5 text-xs">
+                    <div className="flex items-center gap-1.5">
+                      <dt className="text-charcoal-muted">Ukuran:</dt>
+                      <dd className="font-semibold text-charcoal">{product.dimensions}</dd>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <dt className="sr-only">Kisaran harga</dt>
+                      <dd className="font-semibold text-emerald-deep">{product.priceRange}</dd>
+                    </div>
+                  </dl>
+
+                  <ul className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-xs text-charcoal-muted">
+                    {product.features.map((feat) => (
+                      <li key={feat} className="inline-flex items-center gap-1.5">
+                        <span aria-hidden="true" className="h-1 w-1 rounded-full bg-gold-ink" />
+                        {feat}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="mt-auto flex items-center gap-2 pt-5">
+                    <a
+                      href={buildProductOrderUrl(product)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-md bg-emerald-deep px-4 py-2.5 text-sm font-semibold text-ivory transition-colors hover:bg-emerald-hover"
+                    >
+                      <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                      Pesan Model Ini
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => setLightboxIndex(index)}
+                      aria-label={`Lihat pratinjau ${product.name}`}
+                      className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-border-control bg-ivory text-emerald-deep transition-colors hover:bg-ivory-surface"
+                    >
+                      <Maximize2 className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <LightboxModal
+        items={lightboxItems}
+        activeIndex={lightboxIndex}
+        onClose={() => setLightboxIndex(null)}
+        onChangeIndex={setLightboxIndex}
+      />
+    </section>
+  );
+}
