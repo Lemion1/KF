@@ -2,7 +2,7 @@ export function NoiseOverlay() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-40 opacity-[0.03]"
+      className="pointer-events-none fixed inset-0 z-40 hidden opacity-[0.03] md:block"
     >
       <svg className="h-full w-full" xmlns="http://www.w3.org/2000/svg">
         <filter id="kaciow-grain">

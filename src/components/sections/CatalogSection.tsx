@@ -5,6 +5,7 @@ import { Maximize2, MessageCircle } from 'lucide-react';
 import {
   catalogCategories,
   catalogProducts,
+  type BoardType,
   type EventCategory,
 } from '../../data/catalog';
 import { buildProductOrderUrl } from '../../utils/whatsapp';
@@ -12,9 +13,18 @@ import { LightboxModal, type LightboxImageItem } from '../ui/LightboxModal';
 import { SmartImage } from '../ui/SmartImage';
 
 type FilterTab = 'Semua' | EventCategory;
+type BoardFilter = 'Semua Ukuran' | BoardType;
+
+const boardFilterOptions: BoardFilter[] = [
+  'Semua Ukuran',
+  'Papan Single',
+  'Papan Gandeng 2',
+  'Papan Gandeng 3',
+];
 
 export function CatalogSection() {
   const [activeCategory, setActiveCategory] = useState<FilterTab>('Semua');
+  const [activeBoardType, setActiveBoardType] = useState<BoardFilter>('Semua Ukuran');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const shouldReduceMotion = useReducedMotion();
   const [gridRef, enableAnimations] = useAutoAnimate<HTMLDivElement>({
@@ -43,11 +53,14 @@ export function CatalogSection() {
   }, []);
 
   const filteredProducts = useMemo(() => {
-    if (activeCategory === 'Semua') {
-      return catalogProducts;
-    }
-    return catalogProducts.filter((product) => product.category === activeCategory);
-  }, [activeCategory]);
+    return catalogProducts.filter((product) => {
+      const matchesCategory =
+        activeCategory === 'Semua' || product.category === activeCategory;
+      const matchesBoard =
+        activeBoardType === 'Semua Ukuran' || product.boardType === activeBoardType;
+      return matchesCategory && matchesBoard;
+    });
+  }, [activeBoardType, activeCategory]);
 
   const lightboxItems = useMemo<LightboxImageItem[]>(
     () =>
@@ -141,21 +154,59 @@ export function CatalogSection() {
           })}
         </div>
 
+        <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div
+            role="group"
+            aria-label="Filter ukuran papan"
+            className="flex flex-wrap items-center gap-2"
+          >
+            {boardFilterOptions.map((board) => {
+              const isSelected = activeBoardType === board;
+              return (
+                <button
+                  key={board}
+                  type="button"
+                  aria-pressed={isSelected}
+                  onClick={() => {
+                    setActiveBoardType(board);
+                    setLightboxIndex(null);
+                  }}
+                  className={`inline-flex min-h-[44px] items-center rounded-md border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                    isSelected
+                      ? 'border-emerald-deep bg-emerald-deep text-ivory'
+                      : 'border-border-control bg-ivory/70 text-charcoal hover:bg-ivory'
+                  }`}
+                >
+                  {board}
+                </button>
+              );
+            })}
+          </div>
+
+          <p className="text-xs font-medium text-charcoal-muted">
+            Menampilkan {filteredProducts.length} dari {catalogProducts.length} model
+          </p>
+        </div>
+
         {filteredProducts.length === 0 ? (
-          <div className="mt-8 rounded-lg border border-border-subtle bg-ivory-surface p-8 text-center">
+          <div className="glass-surface mt-8 rounded-xl p-8 text-center">
             <p className="font-serif text-xl font-semibold text-charcoal">
-              Belum ada model pada kategori ini.
+              Belum ada model untuk kombinasi kategori dan ukuran ini.
             </p>
             <p className="mt-2 text-sm text-charcoal-muted">
-              Silakan tampilkan semua model papan bunga atau hubungi admin WhatsApp untuk desain
-              custom.
+              Reset filter untuk melihat seluruh model atau hubungi admin WhatsApp untuk custom
+              rangka sesuai kebutuhan.
             </p>
             <button
               type="button"
-              onClick={() => setActiveCategory('Semua')}
+              onClick={() => {
+                setActiveCategory('Semua');
+                setActiveBoardType('Semua Ukuran');
+                setLightboxIndex(null);
+              }}
               className="mt-5 inline-flex min-h-[44px] items-center justify-center rounded-md bg-emerald-deep px-5 py-2.5 text-sm font-semibold text-ivory transition-colors hover:bg-emerald-hover"
             >
-              Tampilkan Semua Produk
+              Reset Filter Katalog
             </button>
           </div>
         ) : (

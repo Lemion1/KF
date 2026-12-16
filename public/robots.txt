@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Aktifkan baris berikut setelah domain produksi live:
+# Sitemap: https://domain-anda.com/sitemap.xml

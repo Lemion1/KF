@@ -31,12 +31,20 @@ export function HeroSection() {
     }
 
     let split: SplitType | null = null;
+    let hasReverted = false;
+
+    const revertSplit = () => {
+      if (hasReverted) return;
+      hasReverted = true;
+      split?.revert();
+      split = null;
+    };
 
     const ctx = gsap.context(() => {
       if (headlineRef.current) {
         split = new SplitType(headlineRef.current, { types: 'lines' });
 
-        // Wrap each generated line in an overflow-hidden mask so lines rise cleanly.
+        // Wrap each generated line in an overflow-hidden mask, then revert on completion so resize reflows cleanly.
         if (split.lines && split.lines.length > 0) {
           split.lines.forEach((line) => {
             const wrapper = document.createElement('span');
@@ -52,6 +60,7 @@ export function HeroSection() {
             stagger: 0.1,
             ease: 'power3.out',
             clearProps: 'transform,opacity',
+            onComplete: revertSplit,
           });
         }
       }
@@ -87,7 +96,7 @@ export function HeroSection() {
 
     return () => {
       ctx.revert();
-      split?.revert();
+      revertSplit();
     };
   }, []);
 
