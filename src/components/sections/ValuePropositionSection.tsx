@@ -41,10 +41,11 @@ const valueItems: ValueItem[] = [
   },
   {
     number: '04',
-    title: 'Pengiriman Cepat Area Pekanbaru',
+    title: 'Kirim Cepat Pekanbaru & Seluruh Indonesia',
     description:
-      'Dikerjakan langsung di workshop Jl. Paus, Tangkerang Tengah, Marpoyan Damai sehingga akses pengiriman ke berbagai titik kota lebih ringkas.',
-    detail: 'Menjangkau area Sudirman, Panam, Gobah, Tangkerang, hingga sekitarnya.',
+      'Untuk area Pekanbaru dikirim langsung dari workshop Jl. Paus, Marpoyan Damai. Pesanan luar kota dikerjakan lewat jaringan partner florist kami di seluruh kota Indonesia agar lebih cepat tiba di lokasi.',
+    detail:
+      'Satu pintu via WhatsApp 0821-7448-9385, tetap mendapat bukti foto hasil jadi dan terpasang di kota tujuan.',
     icon: MapPin,
   },
 ];
@@ -101,8 +102,9 @@ export function ValuePropositionSection() {
             Dikerjakan di Workshop Sendiri, Dikirim Tepat Waktu ke Lokasi Acara.
           </h2>
           <p className="mt-4 text-base leading-relaxed text-charcoal-muted">
-            Berbasis di Jl. Paus, Tangkerang Tengah, Marpoyan Damai, kami merangkai papan ucapan
-            dengan kontrol mutu langsung sebelum armada berangkat ke lokasi acara Anda di Pekanbaru.
+            Berbasis di Jl. Paus, Tangkerang Tengah, Marpoyan Damai, kami merangkai langsung
+            pesanan area Pekanbaru sekaligus melayani pengiriman ke seluruh kota di Indonesia
+            melalui jaringan partner florist terkoordinasi.
           </p>
 
           <div className="glass-emerald mt-8 rounded-xl p-6 text-ivory">

@@ -39,8 +39,8 @@ export function LocationSection() {
             Lokasi Workshop di Marpoyan Damai, Pekanbaru
           </h2>
           <p className="mt-3 text-base leading-relaxed text-charcoal-muted">
-            Pemesanan dilayani penuh secara online via WhatsApp 24 jam, maupun datang langsung ke
-            workshop kami di Jl. Paus.
+            Workshop kami di Jl. Paus menjadi pusat pengerjaan area Pekanbaru sekaligus pusat
+            koordinasi pengiriman papan bunga ke seluruh kota di Indonesia via WhatsApp 24 jam.
           </p>
         </div>
 
@@ -155,7 +155,7 @@ export function SiteFooter() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative z-10 border-t border-gold/30 bg-emerald-deep pt-14 pb-24 text-ivory md:pb-10">
+    <footer className="relative z-10 border-t border-gold/30 bg-emerald-deep pt-14 pb-[calc(6rem+env(safe-area-inset-bottom))] text-ivory md:pb-10">
       <div className="mx-auto max-w-6xl px-5">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-5">
@@ -232,7 +232,7 @@ export function SiteFooter() {
           <span>
             &copy; {currentYear} {siteConfig.brandName}. Seluruh hak cipta dilindungi.
           </span>
-          <span>Papan Bunga Pekanbaru 24 Jam | Jl. Paus, Marpoyan Damai</span>
+          <span>Papan Bunga Pekanbaru & Seluruh Indonesia 24 Jam | Jl. Paus, Marpoyan Damai</span>
         </div>
       </div>
     </footer>

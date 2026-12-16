@@ -1,3 +1,4 @@
+import { OrderDraftProvider } from './providers/OrderDraftProvider';
 import { SmoothScrollProvider } from './providers/SmoothScrollProvider';
 import { ToastProvider } from './providers/ToastProvider';
 import { FloatingConversionControls } from './components/ui/FloatingConversionControls';
@@ -22,7 +23,8 @@ export function App() {
   return (
     <SmoothScrollProvider>
       <ToastProvider>
-        <div className="relative min-h-screen bg-ivory text-charcoal">
+        <OrderDraftProvider>
+          <div className="relative min-h-screen bg-ivory text-charcoal">
           <div
             aria-hidden="true"
             className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
@@ -74,6 +76,7 @@ export function App() {
           <SiteFooter />
           <FloatingConversionControls />
         </div>
+        </OrderDraftProvider>
       </ToastProvider>
     </SmoothScrollProvider>
   );

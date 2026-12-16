@@ -7,7 +7,7 @@ export const siteConfig = {
   brandName: 'Kaciow Florist',
   brandTagline: 'Toko Papan Bunga Pekanbaru',
   shortDescription:
-    'Papan bunga single, gandeng 2, dan gandeng 3 dengan custom desain serta logo instansi. Kirim cepat area Pekanbaru dan buka 24 jam setiap hari.',
+    'Papan bunga single, gandeng 2, dan gandeng 3 dengan custom desain serta logo instansi. Kirim cepat di Pekanbaru dan seluruh kota Indonesia melalui jaringan partner florist, buka 24 jam setiap hari.',
   address: {
     street: 'Jl. Paus, Tangkerang Tengah',
     district: 'Marpoyan Damai',
@@ -37,6 +37,7 @@ export const siteConfig = {
     { label: 'Katalog', href: '#katalog' },
     { label: 'Cara Pesan', href: '#cara-pesan' },
     { label: 'Galeri', href: '#galeri' },
+    { label: 'Form Pesan', href: '#form-pesan' },
     { label: 'Testimoni', href: '#testimoni' },
     { label: 'FAQ', href: '#faq' },
     { label: 'Lokasi', href: '#lokasi' },
@@ -46,7 +47,7 @@ export const siteConfig = {
     'PAPAN SINGLE',
     'PAPAN GANDENG 2 & 3',
     'CUSTOM LOGO INSTANSI',
-    'KIRIM CEPAT PEKANBARU',
+    'KIRIM PEKANBARU & SELURUH INDONESIA',
     'BUKTI FOTO TERPASANG',
   ],
 } as const;

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type TouchEvent } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   ChevronLeft,
@@ -8,6 +8,7 @@ import {
   ZoomIn,
   ZoomOut,
 } from 'lucide-react';
+import { useSmoothScroll } from '../../providers/SmoothScrollProvider';
 
 export interface LightboxImageItem {
   id: string;
@@ -38,7 +39,9 @@ export function LightboxModal({
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   const shouldReduceMotion = useReducedMotion();
+  const { lockScroll, unlockScroll } = useSmoothScroll();
 
   const isOpen = activeIndex !== null && items[activeIndex] !== undefined;
   const activeItem = isOpen ? items[activeIndex] : null;
@@ -62,8 +65,7 @@ export function LightboxModal({
     if (!isOpen) return;
 
     previousFocusRef.current = document.activeElement as HTMLElement | null;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    lockScroll();
 
     const focusTimer = window.setTimeout(() => {
       closeBtnRef.current?.focus();
@@ -71,10 +73,10 @@ export function LightboxModal({
 
     return () => {
       window.clearTimeout(focusTimer);
-      document.body.style.overflow = previousOverflow;
+      unlockScroll();
       previousFocusRef.current?.focus?.();
     };
-  }, [isOpen]);
+  }, [isOpen, lockScroll, unlockScroll]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -121,6 +123,34 @@ export function LightboxModal({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [handleNext, handlePrev, isOpen, onClose]);
 
+  const handleTouchStart = (event: TouchEvent<HTMLDivElement>) => {
+    if (isZoomed || total <= 1 || event.touches.length !== 1) return;
+    const touch = event.touches[0];
+    touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+  };
+
+  const handleTouchEnd = (event: TouchEvent<HTMLDivElement>) => {
+    if (!touchStartRef.current || isZoomed || total <= 1) {
+      touchStartRef.current = null;
+      return;
+    }
+
+    const touch = event.changedTouches[0];
+    if (!touch) return;
+
+    const dx = touch.clientX - touchStartRef.current.x;
+    const dy = touch.clientY - touchStartRef.current.y;
+    touchStartRef.current = null;
+
+    if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      if (dx > 0) {
+        handlePrev();
+      } else {
+        handleNext();
+      }
+    }
+  };
+
   return (
     <AnimatePresence>
       {isOpen && activeItem && activeIndex !== null && (
@@ -129,6 +159,7 @@ export function LightboxModal({
           role="dialog"
           aria-modal="true"
           aria-label={`Pratinjau foto ${activeItem.title}`}
+          data-lenis-prevent
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -172,6 +203,9 @@ export function LightboxModal({
           </div>
 
           <div
+            data-lenis-prevent
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
             className="relative flex min-h-0 flex-1 items-center justify-center overflow-auto p-4 sm:p-8"
             onClick={(event) => {
               if (event.target === event.currentTarget) {
@@ -184,7 +218,7 @@ export function LightboxModal({
                 type="button"
                 onClick={handlePrev}
                 aria-label="Foto sebelumnya"
-                className="focus-on-dark fixed top-1/2 left-3 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-md border border-ivory/25 bg-charcoal/90 text-ivory transition-colors hover:border-gold hover:text-gold sm:left-6"
+                className="focus-on-dark fixed top-1/2 left-6 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-md border border-ivory/25 bg-charcoal/90 text-ivory transition-colors hover:border-gold hover:text-gold sm:inline-flex"
               >
                 <ChevronLeft className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -202,7 +236,7 @@ export function LightboxModal({
                 alt={activeItem.alt}
                 width={1000}
                 height={750}
-                className={`max-h-[65vh] w-auto rounded-md object-contain transition-transform duration-300 ${
+                className={`max-h-[60vh] w-auto rounded-md object-contain transition-transform duration-300 sm:max-h-[65vh] ${
                   isZoomed ? 'scale-150 cursor-zoom-out' : 'scale-100 cursor-zoom-in'
                 }`}
                 onClick={() => setIsZoomed((prev) => !prev)}
@@ -214,17 +248,17 @@ export function LightboxModal({
                 type="button"
                 onClick={handleNext}
                 aria-label="Foto berikutnya"
-                className="focus-on-dark fixed top-1/2 right-3 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-md border border-ivory/25 bg-charcoal/90 text-ivory transition-colors hover:border-gold hover:text-gold sm:right-6"
+                className="focus-on-dark fixed top-1/2 right-6 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-md border border-ivory/25 bg-charcoal/90 text-ivory transition-colors hover:border-gold hover:text-gold sm:inline-flex"
               >
                 <ChevronRight className="h-5 w-5" aria-hidden="true" />
               </button>
             )}
           </div>
 
-          <div className="border-t border-ivory/15 bg-charcoal/70 px-4 py-4 backdrop-blur-md sm:px-6">
+          <div className="border-t border-ivory/15 bg-charcoal/70 px-4 py-3.5 backdrop-blur-md sm:px-6 sm:py-4">
             <div className="mx-auto flex max-w-5xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="min-w-0">
-                <h3 className="font-serif text-lg font-semibold text-ivory">
+                <h3 className="font-serif text-base font-semibold text-ivory sm:text-lg">
                   {activeItem.title}
                 </h3>
                 {activeItem.subtitle && (
@@ -237,17 +271,40 @@ export function LightboxModal({
                 )}
               </div>
 
-              {activeItem.ctaUrl && (
-                <a
-                  href={activeItem.ctaUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="focus-on-dark inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-md bg-gold px-5 py-2.5 text-sm font-semibold text-charcoal transition-colors hover:bg-[#b89242]"
-                >
-                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                  {activeItem.ctaLabel ?? 'Pesan via WhatsApp'}
-                </a>
-              )}
+              <div className="flex flex-wrap items-center gap-2">
+                {total > 1 && (
+                  <div className="flex items-center gap-2 sm:hidden">
+                    <button
+                      type="button"
+                      onClick={handlePrev}
+                      aria-label="Foto sebelumnya"
+                      className="focus-on-dark inline-flex h-11 w-11 items-center justify-center rounded-md border border-ivory/25 bg-charcoal text-ivory transition-colors hover:border-gold hover:text-gold"
+                    >
+                      <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleNext}
+                      aria-label="Foto berikutnya"
+                      className="focus-on-dark inline-flex h-11 w-11 items-center justify-center rounded-md border border-ivory/25 bg-charcoal text-ivory transition-colors hover:border-gold hover:text-gold"
+                    >
+                      <ChevronRight className="h-5 w-5" aria-hidden="true" />
+                    </button>
+                  </div>
+                )}
+
+                {activeItem.ctaUrl && (
+                  <a
+                    href={activeItem.ctaUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="focus-on-dark inline-flex min-h-[44px] flex-1 shrink-0 items-center justify-center gap-2 rounded-md bg-gold px-5 py-2.5 text-sm font-semibold text-charcoal transition-colors hover:bg-[#b89242] sm:flex-initial"
+                  >
+                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                    {activeItem.ctaLabel ?? 'Pesan via WhatsApp'}
+                  </a>
+                )}
+              </div>
             </div>
           </div>
         </motion.div>

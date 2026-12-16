@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ImageOff } from 'lucide-react';
 
 interface SmartImageProps {
@@ -27,8 +27,14 @@ export function SmartImage({
   sizes,
 }: SmartImageProps) {
   const [status, setStatus] = useState<'loading' | 'loaded' | 'error'>('loading');
+  const imgRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
+    const img = imgRef.current;
+    if (img && img.complete) {
+      setStatus(img.naturalWidth > 0 ? 'loaded' : 'error');
+      return;
+    }
     setStatus('loading');
   }, [src]);
 
@@ -51,12 +57,13 @@ export function SmartImage({
         >
           <ImageOff className="h-6 w-6 text-gold-ink" aria-hidden="true" />
           <p className="text-xs font-medium text-charcoal">Foto sedang diperbarui</p>
-          <p className="max-w-[24ch] text-[11px] leading-snug text-charcoal-muted">
+          <p className="max-w-[24ch] text-xs leading-snug text-charcoal-muted">
             Hubungi admin WhatsApp untuk melihat dokumentasi terbaru.
           </p>
         </div>
       ) : (
         <img
+          ref={imgRef}
           src={src}
           alt={alt}
           width={width}

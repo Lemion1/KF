@@ -14,21 +14,28 @@ gsap.registerPlugin(ScrollTrigger);
 
 interface SmoothScrollContextValue {
   scrollTo: (target: string | HTMLElement, options?: { offset?: number }) => void;
+  lockScroll: () => void;
+  unlockScroll: () => void;
 }
 
 const SmoothScrollContext = createContext<SmoothScrollContextValue>({
   scrollTo: () => {},
+  lockScroll: () => {},
+  unlockScroll: () => {},
 });
 
 export function SmoothScrollProvider({ children }: { children: ReactNode }) {
   const lenisRef = useRef<Lenis | null>(null);
+  const lockCountRef = useRef(0);
+  const prevOverflowRef = useRef<string>('');
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)',
     ).matches;
+    const isFinePointer = window.matchMedia('(pointer: fine)').matches;
 
-    if (prefersReducedMotion) {
+    if (prefersReducedMotion || !isFinePointer) {
       return;
     }
 
@@ -66,6 +73,23 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
+  const lockScroll = useCallback(() => {
+    if (lockCountRef.current === 0) {
+      prevOverflowRef.current = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      lenisRef.current?.stop();
+    }
+    lockCountRef.current += 1;
+  }, []);
+
+  const unlockScroll = useCallback(() => {
+    lockCountRef.current = Math.max(0, lockCountRef.current - 1);
+    if (lockCountRef.current === 0) {
+      document.body.style.overflow = prevOverflowRef.current;
+      lenisRef.current?.start();
+    }
+  }, []);
+
   const scrollTo = useCallback(
     (target: string | HTMLElement, options?: { offset?: number }) => {
       const offset = options?.offset ?? -80;
@@ -87,7 +111,7 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
   );
 
   return (
-    <SmoothScrollContext.Provider value={{ scrollTo }}>
+    <SmoothScrollContext.Provider value={{ scrollTo, lockScroll, unlockScroll }}>
       {children}
     </SmoothScrollContext.Provider>
   );

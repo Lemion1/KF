@@ -19,9 +19,9 @@ export const faqItems: FaqItem[] = [
   },
   {
     id: 'faq-ongkir',
-    question: 'Bagaimana jangkauan pengantaran dan biaya kirim di area Pekanbaru?',
+    question: 'Apakah Kaciow Florist hanya melayani Pekanbaru atau bisa kirim ke luar kota?',
     answer:
-      'Workshop kami berada di Jl. Paus, Tangkerang Tengah, Marpoyan Damai sehingga pengantaran ke pusat kota Pekanbaru, Panam, Gobah, Sudirman, dan sekitarnya dapat dilakukan dengan cepat. Detail ongkos kirim disesuaikan dengan titik lokasi acara saat konsultasi WA.',
+      'Kami melayani pengiriman di area Pekanbaru langsung dari workshop Jl. Paus, Marpoyan Damai, serta pengiriman ke seluruh kota di Indonesia melalui jaringan partner florist resmi kami. Semua pesanan tetap diproses satu pintu lewat WhatsApp Kaciow Florist dan tetap mendapatkan bukti foto hasil jadi maupun foto terpasang di lokasi kota tujuan.',
   },
   {
     id: 'faq-logo',

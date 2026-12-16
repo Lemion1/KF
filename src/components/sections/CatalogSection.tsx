@@ -1,16 +1,28 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useAutoAnimate } from '@formkit/auto-animate/react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { Maximize2, MessageCircle } from 'lucide-react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { FileEdit, Maximize2, MessageCircle } from 'lucide-react';
 import {
   catalogCategories,
   catalogProducts,
   type BoardType,
+  type CatalogProduct,
   type EventCategory,
 } from '../../data/catalog';
-import { buildProductOrderUrl } from '../../utils/whatsapp';
+import { useOrderDraft } from '../../providers/OrderDraftProvider';
+import { useSmoothScroll } from '../../providers/SmoothScrollProvider';
+import { useToast } from '../../providers/ToastProvider';
+import {
+  buildCustomCategoryInquiryUrl,
+  buildProductOrderUrl,
+} from '../../utils/whatsapp';
+import { BoardSizeComparison } from '../ui/BoardSizeComparison';
 import { LightboxModal, type LightboxImageItem } from '../ui/LightboxModal';
 import { SmartImage } from '../ui/SmartImage';
+
+gsap.registerPlugin(ScrollTrigger);
 
 type FilterTab = 'Semua' | EventCategory;
 type BoardFilter = 'Semua Ukuran' | BoardType;
@@ -27,14 +39,35 @@ export function CatalogSection() {
   const [activeBoardType, setActiveBoardType] = useState<BoardFilter>('Semua Ukuran');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const shouldReduceMotion = useReducedMotion();
+  const { selectCatalogProduct } = useOrderDraft();
+  const { scrollTo } = useSmoothScroll();
+  const { showToast } = useToast();
   const [gridRef, enableAnimations] = useAutoAnimate<HTMLDivElement>({
     duration: 280,
     easing: 'ease-out',
   });
 
+  const handleSelectForForm = (product: CatalogProduct) => {
+    selectCatalogProduct(product);
+    showToast({
+      title: `Model ${product.code} dipilih`,
+      description: 'Silakan lengkapi teks ucapan dan alamat kirim di form pesanan.',
+      variant: 'success',
+    });
+    scrollTo('#form-pesan', { offset: -76 });
+  };
+
   useEffect(() => {
     enableAnimations(!shouldReduceMotion);
   }, [enableAnimations, shouldReduceMotion]);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 320);
+
+    return () => window.clearTimeout(timer);
+  }, [activeBoardType, activeCategory]);
 
   const categoryCounts = useMemo(() => {
     const counts: Record<FilterTab, number> = {
@@ -101,13 +134,26 @@ export function CatalogSection() {
             </p>
           </div>
 
-          <p className="text-xs font-medium text-charcoal-muted">
-            Catatan: harga yang tertera merupakan estimasi awal dan dapat dikonfirmasi ke admin WA.
-          </p>
+          <div className="max-w-md lg:text-right">
+            <p className="text-xs font-semibold text-emerald-deep">
+              Estimasi mulai 2-3 jam (Papan Single) • Gratis cek ejaan • Rating 5.0 Google Maps (62 ulasan)
+            </p>
+            <p className="mt-1 text-xs font-medium text-charcoal-muted">
+              Catatan: harga yang tertera merupakan estimasi awal dan dapat dikonfirmasi ke admin WA.
+            </p>
+          </div>
         </div>
 
+        <BoardSizeComparison
+          activeBoardType={activeBoardType}
+          onSelectBoardType={(board) => {
+            setActiveBoardType((prev) => (prev === board ? 'Semua Ukuran' : board));
+            setLightboxIndex(null);
+          }}
+        />
+
         <div
-          role="tablist"
+          role="group"
           aria-label="Filter kategori acara"
           className="glass-pill-tab mt-8 inline-flex max-w-full flex-wrap gap-1.5 rounded-xl p-1.5"
         >
@@ -117,8 +163,7 @@ export function CatalogSection() {
               <button
                 key={category}
                 type="button"
-                role="tab"
-                aria-selected={isActive}
+                aria-pressed={isActive}
                 onClick={() => {
                   setActiveCategory(category);
                   setLightboxIndex(null);
@@ -183,7 +228,7 @@ export function CatalogSection() {
             })}
           </div>
 
-          <p className="text-xs font-medium text-charcoal-muted">
+          <p aria-live="polite" className="text-xs font-medium text-charcoal-muted">
             Menampilkan {filteredProducts.length} dari {catalogProducts.length} model
           </p>
         </div>
@@ -191,23 +236,34 @@ export function CatalogSection() {
         {filteredProducts.length === 0 ? (
           <div className="glass-surface mt-8 rounded-xl p-8 text-center">
             <p className="font-serif text-xl font-semibold text-charcoal">
-              Belum ada model untuk kombinasi kategori dan ukuran ini.
+              Model {activeCategory === 'Semua' ? '' : `${activeCategory} `}untuk {activeBoardType} siap dibuat custom.
             </p>
             <p className="mt-2 text-sm text-charcoal-muted">
-              Reset filter untuk melihat seluruh model atau hubungi admin WhatsApp untuk custom
-              rangka sesuai kebutuhan.
+              Kombinasi kategori dan ukuran ini dikerjakan langsung sesuai teks ucapan serta warna
+              acara Anda. Hubungi admin 24 jam untuk rekomendasi desain cepat.
             </p>
-            <button
-              type="button"
-              onClick={() => {
-                setActiveCategory('Semua');
-                setActiveBoardType('Semua Ukuran');
-                setLightboxIndex(null);
-              }}
-              className="mt-5 inline-flex min-h-[44px] items-center justify-center rounded-md bg-emerald-deep px-5 py-2.5 text-sm font-semibold text-ivory transition-colors hover:bg-emerald-hover"
-            >
-              Reset Filter Katalog
-            </button>
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+              <a
+                href={buildCustomCategoryInquiryUrl(activeCategory, activeBoardType)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md bg-emerald-deep px-5 py-2.5 text-sm font-semibold text-ivory transition-colors hover:bg-emerald-hover"
+              >
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                Pesan Custom via WhatsApp
+              </a>
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveCategory('Semua');
+                  setActiveBoardType('Semua Ukuran');
+                  setLightboxIndex(null);
+                }}
+                className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-border-control bg-ivory/80 px-5 py-2.5 text-sm font-semibold text-charcoal transition-colors hover:bg-ivory"
+              >
+                Reset Filter Katalog
+              </button>
+            </div>
           </div>
         ) : (
           <div ref={gridRef} className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -233,7 +289,7 @@ export function CatalogSection() {
                   <span className="glass-emerald absolute top-3 left-3 rounded-md px-2.5 py-1 text-xs font-semibold text-ivory">
                     {product.boardType}
                   </span>
-                  <span className="absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-md border border-white/20 bg-charcoal/80 px-2.5 py-1 text-xs font-medium text-ivory opacity-95 backdrop-blur-md transition-opacity sm:opacity-0 sm:group-hover:opacity-100">
+                  <span className="absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-md border border-white/20 bg-charcoal/80 px-2.5 py-1 text-xs font-medium text-ivory opacity-95 backdrop-blur-md transition-opacity sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100">
                     <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
                     Perbesar
                   </span>
@@ -274,14 +330,23 @@ export function CatalogSection() {
                   </ul>
 
                   <div className="mt-auto flex items-center gap-2 pt-5">
+                    <button
+                      type="button"
+                      onClick={() => handleSelectForForm(product)}
+                      className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-md bg-emerald-deep px-3.5 py-2.5 text-xs font-semibold text-ivory transition-colors hover:bg-emerald-hover sm:text-sm"
+                    >
+                      <FileEdit className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      <span>Isi Ucapan & Pesan</span>
+                    </button>
                     <a
                       href={buildProductOrderUrl(product)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-md bg-emerald-deep px-4 py-2.5 text-sm font-semibold text-ivory transition-colors hover:bg-emerald-hover"
+                      aria-label={`Chat WhatsApp langsung untuk ${product.name}`}
+                      className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded-md border border-border-control bg-ivory/80 px-3 py-2.5 text-xs font-semibold text-emerald-deep transition-colors hover:bg-ivory"
                     >
                       <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                      Pesan Model Ini
+                      <span>Chat WA</span>
                     </a>
                     <button
                       type="button"

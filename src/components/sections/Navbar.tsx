@@ -11,8 +11,9 @@ export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
   const shouldReduceMotion = useReducedMotion();
-  const { scrollTo } = useSmoothScroll();
+  const { scrollTo, lockScroll, unlockScroll } = useSmoothScroll();
 
   useEffect(() => {
     const onScroll = () => {
@@ -27,8 +28,7 @@ export function Navbar() {
   useEffect(() => {
     if (!isOpen) return;
 
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    lockScroll();
 
     const focusTimer = window.setTimeout(() => {
       closeButtonRef.current?.focus();
@@ -38,6 +38,25 @@ export function Navbar() {
       if (event.key === 'Escape') {
         setIsOpen(false);
         triggerRef.current?.focus();
+        return;
+      }
+
+      if (event.key === 'Tab' && drawerRef.current) {
+        const focusable = drawerRef.current.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])',
+        );
+        if (focusable.length === 0) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     };
 
@@ -46,9 +65,9 @@ export function Navbar() {
     return () => {
       window.clearTimeout(focusTimer);
       window.removeEventListener('keydown', onKeyDown);
-      document.body.style.overflow = previousOverflow;
+      unlockScroll();
     };
-  }, [isOpen]);
+  }, [isOpen, lockScroll, unlockScroll]);
 
   const handleNavClick = (href: string) => {
     setIsOpen(false);
@@ -129,6 +148,17 @@ export function Navbar() {
           </nav>
 
           <div className="flex items-center gap-2">
+            <a
+              href={buildGeneralInquiryUrl('Navbar Mobile')}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Chat WhatsApp Kaciow Florist"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-md bg-emerald-deep px-3 py-2 text-xs font-semibold text-ivory transition-colors hover:bg-emerald-hover md:hidden"
+            >
+              <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Pesan WA</span>
+            </a>
+
             <div className="hidden md:inline-flex">
               <MagneticButton
                 as="a"
@@ -174,10 +204,12 @@ export function Navbar() {
             />
 
             <motion.div
+              ref={drawerRef}
               id="mobile-nav-drawer"
               role="dialog"
               aria-modal="true"
               aria-label="Menu navigasi"
+              data-lenis-prevent
               initial={shouldReduceMotion ? { x: 0 } : { x: '100%' }}
               animate={{ x: 0 }}
               exit={shouldReduceMotion ? { x: 0, opacity: 0 } : { x: '100%' }}

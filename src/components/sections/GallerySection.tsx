@@ -62,7 +62,7 @@ export function GallerySection() {
 
           <p className="inline-flex items-center gap-2 text-xs font-medium text-charcoal-muted">
             <Camera className="h-4 w-4 text-gold-ink" aria-hidden="true" />
-            <span>Foto contoh siap diganti ke dokumentasi lokal /images/gallery/*.webp</span>
+            <span>Dokumentasi 2 tahap: foto jadi di workshop dan foto terpasang di lokasi</span>
           </p>
         </div>
 
@@ -84,7 +84,7 @@ export function GallerySection() {
                     height={heightMap[item.aspect]}
                     hoverScale
                   />
-                  <span className="absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-md border border-white/20 bg-charcoal/80 px-2.5 py-1 text-xs font-medium text-ivory opacity-95 backdrop-blur-md transition-opacity sm:opacity-0 sm:group-hover:opacity-100">
+                  <span className="absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-md border border-white/20 bg-charcoal/80 px-2.5 py-1 text-xs font-medium text-ivory opacity-95 backdrop-blur-md transition-opacity sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100">
                     <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
                     Lihat Foto
                   </span>

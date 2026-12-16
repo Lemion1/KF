@@ -78,8 +78,9 @@ export function TestimonialsSection() {
               Reputasi Terverifikasi di Google Maps Pekanbaru
             </h2>
             <p className="mt-3 text-base leading-relaxed text-charcoal-muted">
-              {googleMapsSummary.note} Anda dapat membaca langsung seluruh ulasan asli pelanggan
-              melalui profil Google Maps atau mengisi kutipan terpilih pada slot kartu berikut.
+              Skor {googleMapsSummary.score} dari {googleMapsSummary.reviewCount} ulasan asli
+              pelanggan di Google Maps Kaciow Florist Pekanbaru. Baca seluruh ulasan terverifikasi
+              langsung melalui tombol Google Maps di samping.
             </p>
           </div>
 
@@ -182,7 +183,7 @@ export function TestimonialsSection() {
                           />
                         ))}
                       </div>
-                      <span className="rounded bg-ivory-surface px-2.5 py-1 text-[11px] font-semibold text-gold-ink">
+                      <span className="rounded bg-ivory-surface px-2.5 py-1 text-xs font-semibold text-gold-ink">
                         {slot.isPlaceholder ? 'Slot Siap Isi' : 'Google Maps'}
                       </span>
                     </div>
@@ -199,7 +200,7 @@ export function TestimonialsSection() {
                     <p className="mt-0.5 text-xs font-medium text-emerald-deep">
                       {slot.categoryContext}
                     </p>
-                    <p className="mt-1 text-[11px] text-charcoal-muted">{slot.sourceLabel}</p>
+                    <p className="mt-1 text-xs text-charcoal-muted">{slot.sourceLabel}</p>
                   </div>
                 </article>
               </div>

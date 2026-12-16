@@ -34,7 +34,7 @@ const orderSteps: OrderStep[] = [
     number: '02',
     title: 'Kirim Teks & Logo via WA',
     description:
-      'Kirim nama penerima, ucapan, nama pengirim atau instansi, file logo (jika ada), serta alamat dan jam kirim.',
+      'Kirim nama penerima, ucapan, pengirim atau instansi, file logo (jika ada), serta kota tujuan, alamat, dan jam kirim.',
     icon: Send,
   },
   {
@@ -48,7 +48,7 @@ const orderSteps: OrderStep[] = [
     number: '04',
     title: 'Proses Cepat & Foto Bukti',
     description:
-      'Anda menerima foto hasil jadi sebelum papan berangkat dari Jl. Paus dan foto ulang setelah terpasang di lokasi.',
+      'Anda menerima foto hasil jadi sebelum kirim dan foto ulang setelah papan terpasang di lokasi acara, baik di Pekanbaru maupun kota tujuan lainnya.',
     icon: Camera,
   },
 ];
@@ -164,10 +164,10 @@ export function OrderFlowSection() {
         <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-gold/25 pt-8 sm:flex-row sm:items-center">
           <div>
             <p className="text-sm font-semibold text-ivory">
-              Butuh kirim cepat hari ini atau dini hari?
+              Butuh kirim cepat di Pekanbaru atau kota lain di Indonesia?
             </p>
             <p className="mt-1 text-xs text-ivory/80">
-              Admin siap merespons 24 jam di nomor WhatsApp {siteConfig.whatsapp.display}.
+              Admin siap koordinasikan pengiriman 24 jam lewat WhatsApp {siteConfig.whatsapp.display}.
             </p>
           </div>
 
