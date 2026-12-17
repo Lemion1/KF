@@ -4,23 +4,20 @@ export type EventCategory =
   | 'Duka Cita'
   | 'Wisuda';
 
-export type BoardType = 'Papan Single' | 'Papan Gandeng 2' | 'Papan Gandeng 3';
+export type BoardType = 'Papan Bunga Suyok' | 'Papan Bunga Styrofoam';
 
 export interface CatalogProduct {
   id: string;
-  code: string;
   name: string;
   category: EventCategory;
   boardType: BoardType;
-  dimensions: string;
-  // Placeholder price estimates; replace with actual store rates anytime.
-  priceRange: string;
-  isPricePlaceholder: boolean;
+  startingPrice: string;
   summary: string;
   features: string[];
   // Replace image with localImagePath once WebP assets are placed in public/images/catalog/.
   image: string;
   localImagePath: string;
+  imagePositionClass?: string;
   alt: string;
   supportsCustomLogo: boolean;
 }
@@ -33,185 +30,145 @@ export const catalogCategories: Array<'Semua' | EventCategory> = [
   'Wisuda',
 ];
 
+export const boardTypeOptions: BoardType[] = [
+  'Papan Bunga Suyok',
+  'Papan Bunga Styrofoam',
+];
+
 export const catalogProducts: CatalogProduct[] = [
   {
-    id: 'kf-s01',
-    code: 'KF-S01',
-    name: 'Papan Bunga Wedding Elegan',
+    id: 'sample-wedding-styrofoam-gandeng',
+    name: 'Sample Papan Bunga Styrofoam Gandeng Wedding',
     category: 'Wedding',
-    boardType: 'Papan Single',
-    dimensions: '2 x 1,25 m',
-    priceRange: 'Mulai Rp 350.000 (estimasi)',
-    isPricePlaceholder: true,
+    boardType: 'Papan Bunga Styrofoam',
+    startingPrice: 'Mulai Rp 500.000 (custom gandeng)',
     summary:
-      'Komposisi bunga bernuansa pastel dan merah marun dengan huruf kontras untuk ucapan pernikahan di gedung maupun kediaman.',
-    features: ['Rangka Single Kokoh', 'Huruf Suyok Rapi', 'Foto Jadi & Terpasang'],
-    image:
-      'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=80',
-    localImagePath: '/images/catalog/kf-s01.webp',
-    alt: 'Rangkaian papan bunga ucapan pernikahan bernuansa hangat dan elegan',
+      'Format styrofoam gandeng berwibawa untuk tamu VIP atau pejabat, tampil menonjol dengan bunga penuh di pintu acara.',
+    features: ['Format styrofoam gandeng', 'Bunga penuh atas dan samping', 'Foto jadi & terpasang'],
+    image: '/images/catalog/sample-styrofoam-gandeng-wedding.jpg',
+    localImagePath: '/images/catalog/sample-styrofoam-gandeng-wedding.jpg',
+    imagePositionClass: 'object-[60%_50%]',
+    alt: 'Sample papan bunga styrofoam gandeng Kaciow Florist ucapan wedding bernuansa hijau emas di Pekanbaru',
     supportsCustomLogo: true,
   },
   {
-    id: 'kf-g201',
-    code: 'KF-G201',
-    name: 'Papan Gandeng 2 Wedding Klasik',
-    category: 'Wedding',
-    boardType: 'Papan Gandeng 2',
-    dimensions: '4 x 1,25 m',
-    priceRange: 'Mulai Rp 700.000 (estimasi)',
-    isPricePlaceholder: true,
-    summary:
-      'Bentangan dua papan sambung untuk ucapan pernikahan keluarga besar atau pimpinan perusahaan agar tampil lebih menonjol di pintu masuk.',
-    features: ['Lebar 4 Meter', 'Custom Logo Perusahaan', 'Prioritas Kirim Cepat'],
-    image:
-      'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=80',
-    localImagePath: '/images/catalog/kf-g201.webp',
-    alt: 'Rangkaian bunga pernikahan berukuran lebar dengan nuansa krem dan hijau',
-    supportsCustomLogo: true,
-  },
-  {
-    id: 'kf-g301',
-    code: 'KF-G301',
-    name: 'Papan Gandeng 3 Wedding VIP',
-    category: 'Wedding',
-    boardType: 'Papan Gandeng 3',
-    dimensions: '6 x 1,25 m',
-    priceRange: 'Mulai Rp 1.050.000 (estimasi)',
-    isPricePlaceholder: true,
-    summary:
-      'Format tiga papan sambung untuk undangan kehormatan, pejabat, atau korporasi dengan ruang ekstra untuk logo dan gelar lengkap.',
-    features: ['Bentangan 6 Meter', 'Tata Huruf Presisi', 'Bukti Foto 2 Tahap'],
-    image:
-      'https://images.unsplash.com/photo-1469371670807-013ccf25f16a?auto=format&fit=crop&w=900&q=80',
-    localImagePath: '/images/catalog/kf-g301.webp',
-    alt: 'Dekorasi bunga pernikahan megah untuk tampilan papan gandeng tiga',
-    supportsCustomLogo: true,
-  },
-  {
-    id: 'kf-s02',
-    code: 'KF-S02',
-    name: 'Papan Single Grand Opening Cerah',
-    category: 'Grand Opening',
-    boardType: 'Papan Single',
-    dimensions: '2 x 1,25 m',
-    priceRange: 'Mulai Rp 350.000 (estimasi)',
-    isPricePlaceholder: true,
-    summary:
-      'Palet warna cerah dan jambul bunga penuh untuk peresmian toko, kafe, klinik, atau kantor cabang baru di Pekanbaru.',
-    features: ['Palet Warna Brand', 'Bisa Pasang Logo', 'Siap Order 24 Jam'],
-    image:
-      'https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=900&q=80',
-    localImagePath: '/images/catalog/kf-s02.webp',
-    alt: 'Rangkaian bunga segar berwarna cerah untuk ucapan peresmian usaha',
-    supportsCustomLogo: true,
-  },
-  {
-    id: 'kf-g202',
-    code: 'KF-G202',
-    name: 'Papan Gandeng 2 Corporate Opening',
-    category: 'Grand Opening',
-    boardType: 'Papan Gandeng 2',
-    dimensions: '4 x 1,25 m',
-    priceRange: 'Mulai Rp 750.000 (estimasi)',
-    isPricePlaceholder: true,
-    summary:
-      'Dirancang khusus untuk ucapan selamat peresmian instansi, bank, atau mitra bisnis dengan penempatan logo perusahaan yang jelas.',
-    features: ['Custom Warna Latar', 'Logo Cetak Tajam', 'Kirim Tepat Waktu'],
-    image:
-      'https://images.unsplash.com/photo-1487530811176-3780de880c2d?auto=format&fit=crop&w=900&q=80',
-    localImagePath: '/images/catalog/kf-g202.webp',
-    alt: 'Karangan bunga peresmian bisnis bernuansa cerah dan formal',
-    supportsCustomLogo: true,
-  },
-  {
-    id: 'kf-g302',
-    code: 'KF-G302',
-    name: 'Papan Gandeng 3 Grand Launching',
-    category: 'Grand Opening',
-    boardType: 'Papan Gandeng 3',
-    dimensions: '6 x 1,25 m',
-    priceRange: 'Mulai Rp 1.100.000 (estimasi)',
-    isPricePlaceholder: true,
-    summary:
-      'Papan tiga rangka dengan bunga penuh atas-bawah untuk acara peresmian berskala besar di area pusat kota maupun pinggiran Pekanbaru.',
-    features: ['Bunga Penuh Atas-Bawah', 'Custom Desain & Logo', 'Foto Sebelum Kirim'],
-    image:
-      'https://images.unsplash.com/photo-1508610048659-a06b669e3321?auto=format&fit=crop&w=900&q=80',
-    localImagePath: '/images/catalog/kf-g302.webp',
-    alt: 'Rangkaian bunga warna-warni berukuran besar untuk acara peresmian',
-    supportsCustomLogo: true,
-  },
-  {
-    id: 'kf-s03',
-    code: 'KF-S03',
-    name: 'Papan Single Duka Cita Khidmat',
-    category: 'Duka Cita',
-    boardType: 'Papan Single',
-    dimensions: '2 x 1,25 m',
-    priceRange: 'Mulai Rp 350.000 (estimasi)',
-    isPricePlaceholder: true,
-    summary:
-      'Desain tenang dengan dominasi putih, kuning lembut, atau biru tua. Prioritas pengerjaan cepat termasuk order malam dan dini hari.',
-    features: ['Prioritas Cepat 24 Jam', 'Nuansa Khidmat', 'Bukti Foto di Lokasi'],
-    image:
-      'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=80',
-    localImagePath: '/images/catalog/kf-s03.webp',
-    alt: 'Bunga putih dan kuning lembut untuk ungkapan belasungkawa yang khidmat',
-    supportsCustomLogo: true,
-  },
-  {
-    id: 'kf-g203',
-    code: 'KF-G203',
-    name: 'Papan Gandeng 2 Duka Cita Instansi',
-    category: 'Duka Cita',
-    boardType: 'Papan Gandeng 2',
-    dimensions: '4 x 1,25 m',
-    priceRange: 'Mulai Rp 700.000 (estimasi)',
-    isPricePlaceholder: true,
-    summary:
-      'Menampung nama lengkap almarhum beserta jajaran direksi atau nama instansi pengirim dengan tata letak bersih dan mudah dibaca.',
-    features: ['Muat Nama & Gelar Panjang', 'Logo Instansi Rapi', 'Proses Kilat 24 Jam'],
-    image:
-      'https://images.unsplash.com/photo-1455659817273-f96807779a8a?auto=format&fit=crop&w=900&q=80',
-    localImagePath: '/images/catalog/kf-g203.webp',
-    alt: 'Susunan bunga putih bersih untuk papan ucapan duka cita instansi',
-    supportsCustomLogo: true,
-  },
-  {
-    id: 'kf-s04',
-    code: 'KF-S04',
-    name: 'Papan Single Wisuda & Selamat',
+    id: 'sample-wisuda-suyok',
+    name: 'Sample Papan Bunga Suyok Wisuda & Pelantikan',
     category: 'Wisuda',
-    boardType: 'Papan Single',
-    dimensions: '2 x 1,25 m',
-    priceRange: 'Mulai Rp 350.000 (estimasi)',
-    isPricePlaceholder: true,
+    boardType: 'Papan Bunga Suyok',
+    startingPrice: 'Mulai Rp 300.000',
     summary:
-      'Cocok untuk ucapan kelulusan sarjana, pelantikan jabatan, atau promosi kenaikan pangkat dengan pilihan warna segar.',
-    features: ['Cocok Area Kampus & Hotel', 'Bisa Tulis Gelar Lengkap', 'Foto Terpasang'],
-    image:
-      'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=900&q=80',
-    localImagePath: '/images/catalog/kf-s04.webp',
-    alt: 'Rangkaian bunga segar berwarna cerah untuk ucapan wisuda dan selamat',
+      'Warna segar dan tata huruf rapi agar penerima merasa bangga melihat nama serta gelarnya terpasang jelas.',
+    features: ['Cocok kampus & hotel', 'Cek ulang gelar', 'Foto terpasang'],
+    image: '/images/catalog/sample-suyok-pelantikan.jpg',
+    localImagePath: '/images/catalog/sample-suyok-pelantikan.jpg',
+    imagePositionClass: 'object-[27%_50%]',
+    alt: 'Sample papan bunga suyok Kaciow Florist ucapan selamat sukses pelantikan di Pekanbaru',
     supportsCustomLogo: true,
   },
   {
-    id: 'kf-g303',
-    code: 'KF-G303',
-    name: 'Papan Gandeng 3 Pelantikan & Serah Terima',
-    category: 'Wisuda',
-    boardType: 'Papan Gandeng 3',
-    dimensions: '6 x 1,25 m',
-    priceRange: 'Mulai Rp 1.050.000 (estimasi)',
-    isPricePlaceholder: true,
+    id: 'sample-dukacita-styrofoam',
+    name: 'Sample Papan Bunga Styrofoam Duka Cita',
+    category: 'Duka Cita',
+    boardType: 'Papan Bunga Styrofoam',
+    startingPrice: 'Mulai Rp 500.000',
     summary:
-      'Format maksimal tiga papan untuk ucapan pelantikan pejabat, sertijab, atau kelulusan doktor dengan tampilan formal dan berwibawa.',
-    features: ['Format 3 Papan Sambung', 'Custom Lambang Lembaga', 'Garansi Foto Lokasi'],
-    image:
-      'https://images.unsplash.com/photo-1468327768560-75b778cbb551?auto=format&fit=crop&w=900&q=80',
-    localImagePath: '/images/catalog/kf-g303.webp',
-    alt: 'Rangkaian bunga elegan untuk ucapan selamat pelantikan dan wisuda',
+      'Tata letak bersih untuk belasungkawa keluarga besar atau instansi dengan ejaan nama dan gelar terjaga.',
+    features: ['Ejaan nama teliti', 'Dukung logo instansi', 'Layanan 24 jam'],
+    image: '/images/catalog/sample-styrofoam-dukacita-workshop.jpg',
+    localImagePath: '/images/catalog/sample-styrofoam-dukacita-workshop.jpg',
+    imagePositionClass: 'object-[50%_46%]',
+    alt: 'Sample papan bunga styrofoam duka cita Kaciow Florist hasil jadi di workshop Pekanbaru',
+    supportsCustomLogo: true,
+  },
+  {
+    id: 'sample-opening-suyok',
+    name: 'Sample Papan Bunga Suyok Grand Opening & Milad',
+    category: 'Grand Opening',
+    boardType: 'Papan Bunga Suyok',
+    startingPrice: 'Mulai Rp 300.000',
+    summary:
+      'Warna cerah dan bunga penuh yang pantas diletakkan pemilik usaha tepat di pintu masuk acara.',
+    features: ['Nuansa warna cerah', 'Teks mudah terbaca', 'Siap pesan 24 jam'],
+    image: '/images/catalog/sample-suyok-milad-brks.jpg',
+    localImagePath: '/images/catalog/sample-suyok-milad-brks.jpg',
+    imagePositionClass: 'object-center',
+    alt: 'Sample papan bunga suyok Kaciow Florist ucapan selamat sukses milad BRK Syariah di Pekanbaru',
+    supportsCustomLogo: true,
+  },
+  {
+    id: 'sample-wedding-styrofoam',
+    name: 'Sample Papan Bunga Styrofoam Wedding',
+    category: 'Wedding',
+    boardType: 'Papan Bunga Styrofoam',
+    startingPrice: 'Mulai Rp 500.000',
+    summary:
+      'Permukaan styrofoam bersih dengan ruang lega untuk nama keluarga besar, layak jadi latar foto tamu.',
+    features: ['Styrofoam rapi', 'Bisa pasang logo', 'Bukti foto 2 tahap'],
+    image: '/images/catalog/sample-styrofoam-wedding.jpg',
+    localImagePath: '/images/catalog/sample-styrofoam-wedding.jpg',
+    imagePositionClass: 'object-[50%_38%]',
+    alt: 'Sample papan bunga styrofoam wedding dengan custom logo perusahaan terpasang di Pekanbaru',
+    supportsCustomLogo: true,
+  },
+  {
+    id: 'sample-wedding-suyok',
+    name: 'Sample Papan Bunga Suyok Wedding',
+    category: 'Wedding',
+    boardType: 'Papan Bunga Suyok',
+    startingPrice: 'Mulai Rp 300.000',
+    summary:
+      'Huruf suyok tegas dengan warna lembut agar ucapan hangat Anda tampil serasi di gedung resepsi.',
+    features: ['Huruf suyok rapi', 'Custom warna dan teks', 'Foto jadi & terpasang'],
+    image: '/images/catalog/sample-suyok-wedding.jpg',
+    localImagePath: '/images/catalog/sample-suyok-wedding.jpg',
+    imagePositionClass: 'object-[52%_50%]',
+    alt: 'Sample papan bunga suyok wedding Kaciow Florist bernuansa merah marun terpasang di Pekanbaru',
+    supportsCustomLogo: true,
+  },
+  {
+    id: 'sample-opening-styrofoam',
+    name: 'Sample Papan Bunga Styrofoam Grand Opening',
+    category: 'Grand Opening',
+    boardType: 'Papan Bunga Styrofoam',
+    startingPrice: 'Mulai Rp 500.000',
+    summary:
+      'Tampilan formal dengan logo instansi jelas dari jalan untuk memperkuat kesan profesional di mata tuan rumah.',
+    features: ['Custom warna & logo', 'Tampilan formal', 'Kirim tepat waktu'],
+    image: '/images/catalog/sample-styrofoam-opening-workshop.jpg',
+    localImagePath: '/images/catalog/sample-styrofoam-opening-workshop.jpg',
+    imagePositionClass: 'object-[50%_48%]',
+    alt: 'Sample papan bunga styrofoam grand opening dengan logo perusahaan hasil jadi di workshop Kaciow Florist Pekanbaru',
+    supportsCustomLogo: true,
+  },
+  {
+    id: 'sample-dukacita-suyok',
+    name: 'Sample Papan Bunga Suyok Duka Cita',
+    category: 'Duka Cita',
+    boardType: 'Papan Bunga Suyok',
+    startingPrice: 'Mulai Rp 300.000',
+    summary:
+      'Nuansa tenang dan khidmat agar keluarga yang berduka merasakan simpati tulus, diprioritaskan 24 jam.',
+    features: ['Nuansa khidmat', 'Prioritas 24 jam', 'Bukti foto lokasi'],
+    image: '/images/catalog/sample-suyok-dukacita.jpg',
+    localImagePath: '/images/catalog/sample-suyok-dukacita.jpg',
+    imagePositionClass: 'object-[42%_50%]',
+    alt: 'Sample papan bunga suyok duka cita Kaciow Florist bernuansa biru tua khidmat terpasang di Pekanbaru',
+    supportsCustomLogo: true,
+  },
+  {
+    id: 'sample-wisuda-styrofoam',
+    name: 'Sample Papan Bunga Styrofoam Wisuda & Pelantikan',
+    category: 'Wisuda',
+    boardType: 'Papan Bunga Styrofoam',
+    startingPrice: 'Mulai Rp 500.000',
+    summary:
+      'Kesan resmi dan berwibawa untuk pelantikan atau kelulusan, dengan ruang bersih bagi lambang lembaga.',
+    features: ['Kesan berwibawa', 'Custom lambang', 'Foto di lokasi'],
+    image: '/images/catalog/sample-styrofoam-pelantikan.jpg',
+    localImagePath: '/images/catalog/sample-styrofoam-pelantikan.jpg',
+    imagePositionClass: 'object-[50%_38%]',
+    alt: 'Sample papan bunga styrofoam Kaciow Florist ucapan selamat sukses pelantikan bernuansa hijau emas',
     supportsCustomLogo: true,
   },
 ];

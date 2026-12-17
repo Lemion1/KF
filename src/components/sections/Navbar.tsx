@@ -9,6 +9,7 @@ import { MagneticButton } from '../ui/MagneticButton';
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
+  const [activeHref, setActiveHref] = useState<string>('');
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
@@ -18,11 +19,40 @@ export function Navbar() {
   useEffect(() => {
     const onScroll = () => {
       setIsScrolled(window.scrollY > 16);
+      if (window.scrollY < 160) {
+        setActiveHref('');
+      }
     };
 
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') return;
+
+    const sectionEntries = siteConfig.navLinks
+      .map((link) => {
+        const el = document.getElementById(link.href.replace('#', ''));
+        return el ? { href: link.href, el } : null;
+      })
+      .filter((entry): entry is { href: string; el: HTMLElement } => entry !== null);
+
+    if (sectionEntries.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.find((entry) => entry.isIntersecting);
+        if (visible?.target.id) {
+          setActiveHref(`#${visible.target.id}`);
+        }
+      },
+      { rootMargin: '-25% 0px -60% 0px', threshold: 0 },
+    );
+
+    sectionEntries.forEach(({ el }) => observer.observe(el));
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -77,8 +107,10 @@ export function Navbar() {
   return (
     <>
       <header
-        className={`glass-surface-strong sticky top-0 z-30 border-b transition-all duration-300 ${
-          isScrolled ? 'border-emerald-deep/15 shadow-sm' : 'border-white/60'
+        className={`glass-chrome sticky top-0 z-30 border-b transition-all duration-300 ${
+          isScrolled
+            ? 'border-border-subtle shadow-[0_1px_0_rgba(20,54,43,0.06)]'
+            : 'border-border-subtle/60'
         }`}
       >
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
@@ -132,37 +164,34 @@ export function Navbar() {
           </a>
 
           <nav aria-label="Navigasi utama" className="hidden items-center gap-1 lg:flex">
-            {siteConfig.navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleNavClick(link.href);
-                }}
-                className="inline-flex min-h-[44px] items-center rounded-md px-3 text-sm font-medium text-charcoal transition-colors hover:bg-ivory-surface hover:text-emerald-deep"
-              >
-                {link.label}
-              </a>
-            ))}
+            {siteConfig.navLinks.map((link) => {
+              const isActive = activeHref === link.href;
+              return (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  aria-current={isActive ? 'location' : undefined}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleNavClick(link.href);
+                  }}
+                  className={`inline-flex min-h-[44px] items-center rounded-md px-3 text-sm transition-colors hover:bg-ivory-surface hover:text-emerald-deep ${
+                    isActive
+                      ? 'bg-ivory-surface font-semibold text-emerald-deep'
+                      : 'font-medium text-charcoal'
+                  }`}
+                >
+                  {link.label}
+                </a>
+              );
+            })}
           </nav>
 
           <div className="flex items-center gap-2">
-            <a
-              href={buildGeneralInquiryUrl('Navbar Mobile')}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Chat WhatsApp Kaciow Florist"
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-md bg-emerald-deep px-3 py-2 text-xs font-semibold text-ivory transition-colors hover:bg-emerald-hover md:hidden"
-            >
-              <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Pesan WA</span>
-            </a>
-
             <div className="hidden md:inline-flex">
               <MagneticButton
                 as="a"
-                href={buildGeneralInquiryUrl('Navbar')}
+                href={buildGeneralInquiryUrl('navbar')}
                 target="_blank"
                 rel="noopener noreferrer"
                 variant="primary"
@@ -217,7 +246,7 @@ export function Navbar() {
                 duration: shouldReduceMotion ? 0 : 0.25,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="glass-surface-strong fixed inset-y-0 right-0 flex w-full max-w-xs flex-col justify-between border-l p-5 shadow-2xl"
+              className="fixed inset-y-0 right-0 flex w-full max-w-xs flex-col justify-between border-l border-border-subtle bg-ivory p-5 shadow-2xl"
             >
               <div>
                 <div className="flex items-center justify-between border-b border-border-subtle pb-4">
@@ -239,19 +268,27 @@ export function Navbar() {
                 </div>
 
                 <nav aria-label="Menu seluler" className="mt-4 flex flex-col gap-1">
-                  {siteConfig.navLinks.map((link) => (
-                    <a
-                      key={link.href}
-                      href={link.href}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        handleNavClick(link.href);
-                      }}
-                      className="flex min-h-[44px] items-center rounded-md px-3 text-base font-medium text-charcoal transition-colors hover:bg-ivory-surface hover:text-emerald-deep"
-                    >
-                      {link.label}
-                    </a>
-                  ))}
+                  {siteConfig.navLinks.map((link) => {
+                    const isActive = activeHref === link.href;
+                    return (
+                      <a
+                        key={link.href}
+                        href={link.href}
+                        aria-current={isActive ? 'location' : undefined}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          handleNavClick(link.href);
+                        }}
+                        className={`flex min-h-[44px] items-center rounded-md px-3 text-base transition-colors hover:bg-ivory-surface hover:text-emerald-deep ${
+                          isActive
+                            ? 'bg-ivory-surface font-semibold text-emerald-deep'
+                            : 'font-medium text-charcoal'
+                        }`}
+                      >
+                        {link.label}
+                      </a>
+                    );
+                  })}
                 </nav>
               </div>
 
@@ -267,7 +304,7 @@ export function Navbar() {
                 </p>
 
                 <a
-                  href={buildGeneralInquiryUrl('Menu Mobile')}
+                  href={buildGeneralInquiryUrl('navbar')}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-4 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md bg-emerald-deep px-5 py-3 text-sm font-semibold text-ivory transition-colors hover:bg-emerald-hover"

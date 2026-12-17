@@ -17,35 +17,34 @@ interface ValueItem {
 const valueItems: ValueItem[] = [
   {
     number: '01',
-    title: 'Operasional 24 Jam Nonstop',
+    title: 'Rapi dari dekat, tegas dari jalan',
     description:
-      'Siap menerima pesanan mendadak malam hari, akhir pekan, maupun dini hari untuk kabar duka cita atau acara pagi.',
-    detail: 'Respon admin langsung via WhatsApp 0821-7448-9385.',
-    icon: Clock,
+      'Bunga penuh, warna tenang, dan logo instansi proporsional membuat penerima langsung merasakan kesungguhan Anda.',
+    detail: 'Mendukung logo PNG, PDF, CDR, AI, atau JPG beresolusi tinggi.',
+    icon: Award,
   },
   {
     number: '02',
-    title: 'Jaminan Foto Bukti 2 Tahap',
+    title: 'Bukti foto dua tahap',
     description:
-      'Setiap pemesan menerima foto papan bunga yang sudah selesai dirangkai di workshop dan foto ulang setelah berdiri di lokasi.',
-    detail: 'Memastikan ejaan nama, gelar, dan posisi terpasang sesuai permintaan.',
+      'Terima foto hasil rangkai sebelum berangkat dan foto ulang setelah papan berdiri tegak di lokasi.',
+    detail: 'Dikirim langsung ke WhatsApp di setiap pesanan.',
     icon: Camera,
   },
   {
     number: '03',
-    title: 'Bebas Custom Desain & Logo Instansi',
+    title: 'Siaga 24 jam setiap hari',
     description:
-      'Pilihan warna latar, susunan huruf rapi, serta pemasangan logo perusahaan atau instansi untuk Papan Single maupun Gandeng 2 dan 3.',
-    detail: 'Mendukung file logo PNG transparan, PDF, CDR, AI, atau JPG resolusi tinggi.',
-    icon: Award,
+      'Siap menerima pesanan mendadak malam atau dini hari agar ucapan Anda tetap tiba lebih awal.',
+    detail: 'WhatsApp langsung di 0821-7448-9385.',
+    icon: Clock,
   },
   {
     number: '04',
-    title: 'Kirim Cepat Pekanbaru & Seluruh Indonesia',
+    title: 'Pekanbaru hingga seluruh Indonesia',
     description:
-      'Untuk area Pekanbaru dikirim langsung dari workshop Jl. Paus, Marpoyan Damai. Pesanan luar kota dikerjakan lewat jaringan partner florist kami di seluruh kota Indonesia agar lebih cepat tiba di lokasi.',
-    detail:
-      'Satu pintu via WhatsApp 0821-7448-9385, tetap mendapat bukti foto hasil jadi dan terpasang di kota tujuan.',
+      'Area Pekanbaru dirangkai di workshop Jl. Paus; luar kota dikirim lewat jaringan partner florist resmi kami.',
+    detail: 'Satu pintu via WhatsApp, lengkap bukti foto terpasang.',
     icon: MapPin,
   },
 ];
@@ -90,24 +89,24 @@ export function ValuePropositionSection() {
       id="keunggulan"
       ref={sectionRef}
       aria-labelledby="keunggulan-heading"
-      className="py-16 md:py-24"
+      className="py-20 md:py-28"
     >
-      <div className="mx-auto grid max-w-6xl gap-12 px-5 lg:grid-cols-12 lg:items-start">
+      <div className="mx-auto grid max-w-6xl gap-12 px-5 lg:grid-cols-12 lg:items-start lg:gap-16">
         <div className="lg:sticky lg:top-24 lg:col-span-5">
-          <p className="text-sm font-semibold text-gold-ink">Kenapa Kaciow Florist</p>
+          <p className="text-sm font-semibold text-gold-ink">Kesan Bagi Penerima</p>
           <h2
             id="keunggulan-heading"
             className="mt-3 font-serif text-3xl leading-tight font-semibold text-charcoal sm:text-4xl"
           >
-            Dikerjakan di Workshop Sendiri, Dikirim Tepat Waktu ke Lokasi Acara.
+            Kiriman yang Langsung Diingat Tuan Rumah.
           </h2>
           <p className="mt-4 text-base leading-relaxed text-charcoal-muted">
-            Berbasis di Jl. Paus, Tangkerang Tengah, Marpoyan Damai, kami merangkai langsung
-            pesanan area Pekanbaru sekaligus melayani pengiriman ke seluruh kota di Indonesia
-            melalui jaringan partner florist terkoordinasi.
+            Di antara banyak ucapan, papan yang rapi dan serasi selalu ditempatkan di barisan
+            depan. Setiap huruf, warna, dan logo kami kerjakan teliti agar nama Anda hadir membawa
+            wibawa.
           </p>
 
-          <div className="glass-emerald mt-8 rounded-xl p-6 text-ivory">
+          <div className="editorial-emerald mt-8 rounded-xl p-6 text-ivory">
             <div className="flex items-center gap-3">
               <div className="flex items-center gap-1" aria-hidden="true">
                 {Array.from({ length: 5 }).map((_, index) => (
@@ -117,7 +116,7 @@ export function ValuePropositionSection() {
                   />
                 ))}
               </div>
-              <span className="font-serif text-xl font-semibold text-ivory">
+              <span className="font-serif text-xl font-semibold text-ivory tabular-nums">
                 {siteConfig.reputation.score} / {siteConfig.reputation.maxScore}
               </span>
             </div>
@@ -125,7 +124,7 @@ export function ValuePropositionSection() {
             <p className="mt-2 text-sm text-ivory/90">
               Rating sempurna dari{' '}
               <strong className="font-semibold text-ivory">
-                {siteConfig.reputation.reviewCount} ulasan pelanggan
+                {siteConfig.reputation.reviewCount} ulasan
               </strong>{' '}
               di Google Maps.
             </p>
@@ -136,30 +135,31 @@ export function ValuePropositionSection() {
               rel="noopener noreferrer"
               className="focus-on-dark mt-4 inline-flex min-h-[44px] items-center text-sm font-semibold text-gold underline decoration-gold/50 underline-offset-4 transition-colors hover:decoration-gold"
             >
-              Lihat Profil & Ulasan di Google Maps
+              Lihat Ulasan Google Maps
             </a>
           </div>
         </div>
 
-        <ol ref={listRef} className="space-y-4 lg:col-span-7">
+        <ol
+          ref={listRef}
+          className="divide-y divide-border-subtle border-y border-border-subtle lg:col-span-7"
+        >
           {valueItems.map((item) => {
             const Icon = item.icon;
             return (
-              <li key={item.number} className="glass-surface rounded-xl p-5 sm:p-6">
-                <div className="flex items-start gap-4 sm:gap-6">
-                  <div className="flex shrink-0 flex-col items-center gap-2 pt-1">
-                    <span className="font-serif text-sm font-semibold text-gold-ink">
-                      {item.number}
-                    </span>
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/75 bg-ivory/75 text-emerald-deep shadow-xs">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                  </div>
+              <li key={item.number} className="py-6 sm:py-7">
+                <div className="flex items-baseline gap-5 sm:gap-8">
+                  <span className="w-10 shrink-0 font-serif text-2xl font-normal text-gold-ink tabular-nums sm:w-12 sm:text-3xl">
+                    {item.number}
+                  </span>
 
                   <div className="min-w-0 flex-1">
-                    <h3 className="font-serif text-xl font-semibold text-charcoal sm:text-2xl">
-                      {item.title}
-                    </h3>
+                    <div className="flex items-center gap-2.5">
+                      <h3 className="font-serif text-xl font-semibold text-charcoal sm:text-2xl">
+                        {item.title}
+                      </h3>
+                      <Icon className="h-4 w-4 shrink-0 text-emerald-deep/75" aria-hidden="true" />
+                    </div>
                     <p className="mt-2 text-sm leading-relaxed text-charcoal-muted sm:text-base">
                       {item.description}
                     </p>

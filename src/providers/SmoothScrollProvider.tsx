@@ -27,7 +27,7 @@ const SmoothScrollContext = createContext<SmoothScrollContextValue>({
 export function SmoothScrollProvider({ children }: { children: ReactNode }) {
   const lenisRef = useRef<Lenis | null>(null);
   const lockCountRef = useRef(0);
-  const prevOverflowRef = useRef<string>('');
+  const previousOverflowRef = useRef('');
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
@@ -36,7 +36,12 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
     const isFinePointer = window.matchMedia('(pointer: fine)').matches;
 
     if (prefersReducedMotion || !isFinePointer) {
-      return;
+      return () => {
+        if (lockCountRef.current > 0) {
+          document.body.style.overflow = previousOverflowRef.current;
+          lockCountRef.current = 0;
+        }
+      };
     }
 
     let isMounted = true;
@@ -48,6 +53,9 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
     });
 
     lenisRef.current = lenis;
+    if (lockCountRef.current > 0) {
+      lenis.stop();
+    }
 
     lenis.on('scroll', ScrollTrigger.update);
 
@@ -70,22 +78,27 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
       gsap.ticker.remove(onTick);
       lenis.destroy();
       lenisRef.current = null;
+      if (lockCountRef.current > 0) {
+        document.body.style.overflow = previousOverflowRef.current;
+        lockCountRef.current = 0;
+      }
     };
   }, []);
 
   const lockScroll = useCallback(() => {
-    if (lockCountRef.current === 0) {
-      prevOverflowRef.current = document.body.style.overflow;
+    lockCountRef.current += 1;
+    if (lockCountRef.current === 1) {
+      previousOverflowRef.current = document.body.style.overflow;
       document.body.style.overflow = 'hidden';
       lenisRef.current?.stop();
     }
-    lockCountRef.current += 1;
   }, []);
 
   const unlockScroll = useCallback(() => {
-    lockCountRef.current = Math.max(0, lockCountRef.current - 1);
+    if (lockCountRef.current === 0) return;
+    lockCountRef.current -= 1;
     if (lockCountRef.current === 0) {
-      document.body.style.overflow = prevOverflowRef.current;
+      document.body.style.overflow = previousOverflowRef.current;
       lenisRef.current?.start();
     }
   }, []);
@@ -103,8 +116,14 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
         typeof target === 'string' ? document.querySelector<HTMLElement>(target) : target;
 
       if (element) {
+        const prefersReducedMotion = window.matchMedia(
+          '(prefers-reduced-motion: reduce)',
+        ).matches;
         const top = element.getBoundingClientRect().top + window.scrollY + offset;
-        window.scrollTo({ top, behavior: 'auto' });
+        window.scrollTo({
+          top,
+          behavior: prefersReducedMotion ? 'auto' : 'smooth',
+        });
       }
     },
     [],

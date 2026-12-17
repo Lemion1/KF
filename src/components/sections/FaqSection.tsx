@@ -13,34 +13,34 @@ export function FaqSection() {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="scroll-mt-20 border-t border-border-subtle py-16 md:py-24"
+      className="scroll-mt-20 border-t border-border-subtle py-20 md:py-28"
     >
       <div className="mx-auto grid max-w-6xl items-start gap-10 px-5 lg:grid-cols-12 lg:gap-12">
         <div className="lg:sticky lg:top-24 lg:col-span-4">
-          <p className="text-sm font-semibold text-gold-ink">Pertanyaan Umum</p>
+          <p className="text-sm font-semibold text-gold-ink">FAQ</p>
           <h2
             id="faq-heading"
             className="mt-2 font-serif text-3xl leading-tight font-semibold text-charcoal sm:text-4xl"
           >
-            Hal yang Sering Ditanyakan Sebelum Memesan
+            Pertanyaan Umum
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-charcoal-muted sm:text-base">
-            Informasi seputar lama pengerjaan, pemesanan tengah malam, format logo instansi, serta
-            bukti foto pengiriman di Pekanbaru.
+            Info ringkas seputar jenis papan, status sample, layanan 24 jam, logo instansi, dan
+            bukti foto.
           </p>
 
           <a
-            href={buildGeneralInquiryUrl('Tanya FAQ')}
+            href={buildGeneralInquiryUrl('faq')}
             target="_blank"
             rel="noopener noreferrer"
-            className="glass-surface mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-md px-4 py-2.5 text-sm font-semibold text-emerald-deep transition-colors hover:bg-white/90"
+            className="editorial-card mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-md px-4 py-2.5 text-sm font-semibold text-emerald-deep transition-colors hover:border-emerald-deep/40 hover:bg-ivory-surface/60"
           >
             <MessageCircle className="h-4 w-4" aria-hidden="true" />
             Tanya Langsung Admin ({siteConfig.whatsapp.display})
           </a>
         </div>
 
-        <div className="glass-surface divide-y divide-border-subtle/80 rounded-xl px-5 sm:px-7 lg:col-span-8">
+        <div className="divide-y divide-border-subtle border-y border-border-subtle lg:col-span-8">
           {faqItems.map((item) => {
             const isOpen = openId === item.id;
             const buttonId = `faq-btn-${item.id}`;

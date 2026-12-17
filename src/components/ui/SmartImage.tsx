@@ -9,6 +9,7 @@ interface SmartImageProps {
   height?: number;
   priority?: boolean;
   hoverScale?: boolean;
+  fit?: 'cover' | 'contain';
   className?: string;
   imgClassName?: string;
   sizes?: string;
@@ -22,6 +23,7 @@ export function SmartImage({
   height = 675,
   priority = false,
   hoverScale = false,
+  fit = 'cover',
   className = '',
   imgClassName = '',
   sizes,
@@ -31,11 +33,11 @@ export function SmartImage({
 
   useEffect(() => {
     const img = imgRef.current;
-    if (img && img.complete) {
-      setStatus(img.naturalWidth > 0 ? 'loaded' : 'error');
-      return;
+    if (img && img.complete && img.naturalWidth > 0) {
+      setStatus('loaded');
+    } else {
+      setStatus('loading');
     }
-    setStatus('loading');
   }, [src]);
 
   return (
@@ -74,7 +76,7 @@ export function SmartImage({
           decoding={priority ? 'sync' : 'async'}
           onLoad={() => setStatus('loaded')}
           onError={() => setStatus('error')}
-          className={`h-full w-full object-cover transition-all duration-500 ${
+          className={`h-full w-full ${fit === 'contain' ? 'object-contain' : 'object-cover'} transition-all duration-500 ${
             status === 'loaded' ? 'opacity-100' : 'opacity-0'
           } ${hoverScale ? 'group-hover:scale-105' : ''} ${imgClassName}`}
         />

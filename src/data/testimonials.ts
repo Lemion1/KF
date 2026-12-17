@@ -53,7 +53,7 @@ export const testimonialSlots: TestimonialSlot[] = [
   {
     id: 'review-slot-4',
     reviewerLabel: 'Slot Ulasan Pelanggan #4',
-    categoryContext: 'Order Papan Gandeng',
+    categoryContext: 'Order Papan Bunga Styrofoam',
     rating: 5,
     quote:
       '[REAL DATA: Tempel kutipan ulasan asli pelanggan tentang kerapian huruf dan kondisi bunga saat tiba di lokasi.]',

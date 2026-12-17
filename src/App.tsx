@@ -1,4 +1,3 @@
-import { OrderDraftProvider } from './providers/OrderDraftProvider';
 import { SmoothScrollProvider } from './providers/SmoothScrollProvider';
 import { ToastProvider } from './providers/ToastProvider';
 import { FloatingConversionControls } from './components/ui/FloatingConversionControls';
@@ -23,35 +22,7 @@ export function App() {
   return (
     <SmoothScrollProvider>
       <ToastProvider>
-        <OrderDraftProvider>
-          <div className="relative min-h-screen bg-ivory text-charcoal">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
-          >
-            <div
-              className="absolute -top-28 -right-24 h-[34rem] w-[34rem] rounded-full opacity-55"
-              style={{
-                background:
-                  'radial-gradient(circle, rgba(232, 213, 168, 0.65) 0%, rgba(232, 213, 168, 0) 70%)',
-              }}
-            />
-            <div
-              className="absolute top-[36%] -left-32 h-[38rem] w-[38rem] rounded-full opacity-45"
-              style={{
-                background:
-                  'radial-gradient(circle, rgba(20, 54, 43, 0.14) 0%, rgba(20, 54, 43, 0) 70%)',
-              }}
-            />
-            <div
-              className="absolute bottom-[-8rem] right-[12%] h-[32rem] w-[32rem] rounded-full opacity-50"
-              style={{
-                background:
-                  'radial-gradient(circle, rgba(232, 213, 168, 0.55) 0%, rgba(232, 213, 168, 0) 70%)',
-              }}
-            />
-          </div>
-
+        <div className="relative min-h-screen bg-ivory text-charcoal">
           <a href="#main-content" className="skip-link">
             Langsung ke konten utama
           </a>
@@ -63,12 +34,12 @@ export function App() {
           <main id="main-content" tabIndex={-1} className="relative z-10">
             <HeroSection />
             <MarqueeTicker />
-            <ValuePropositionSection />
             <CatalogSection />
-            <OrderFlowSection />
+            <ValuePropositionSection />
             <GallerySection />
-            <WhatsAppOrderFormSection />
             <TestimonialsSection />
+            <OrderFlowSection />
+            <WhatsAppOrderFormSection />
             <FaqSection />
             <LocationSection />
           </main>
@@ -76,7 +47,6 @@ export function App() {
           <SiteFooter />
           <FloatingConversionControls />
         </div>
-        </OrderDraftProvider>
       </ToastProvider>
     </SmoothScrollProvider>
   );

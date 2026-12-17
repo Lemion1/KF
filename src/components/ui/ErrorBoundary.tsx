@@ -43,7 +43,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
                 Muat Ulang Halaman
               </button>
               <a
-                href={buildGeneralInquiryUrl('Fallback Error')}
+                href={buildGeneralInquiryUrl('error-fallback')}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-border-control bg-ivory px-5 py-2.5 text-sm font-semibold text-emerald-deep transition-colors hover:bg-white"

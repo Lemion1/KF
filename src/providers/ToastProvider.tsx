@@ -36,17 +36,17 @@ const variantStyles: Record<
   { container: string; iconColor: string; label: string }
 > = {
   success: {
-    container: 'glass-surface-strong border-emerald-deep/30 text-charcoal',
+    container: 'bg-white border-emerald-deep/30 text-charcoal shadow-lg',
     iconColor: 'text-emerald-deep',
     label: 'Berhasil',
   },
   info: {
-    container: 'glass-surface-strong border-gold-ink/35 text-charcoal',
+    container: 'bg-white border-gold-ink/35 text-charcoal shadow-lg',
     iconColor: 'text-gold-ink',
     label: 'Informasi',
   },
   error: {
-    container: 'glass-surface-strong border-red-700/40 text-charcoal',
+    container: 'bg-white border-red-700/40 text-charcoal shadow-lg',
     iconColor: 'text-red-700',
     label: 'Perhatian',
   },
@@ -103,7 +103,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       <div
         aria-live="polite"
         aria-atomic="true"
-        className="pointer-events-none fixed right-4 bottom-24 z-50 flex w-[calc(100vw-2rem)] max-w-sm flex-col gap-2 md:bottom-24"
+        className="pointer-events-none fixed right-4 bottom-[calc(5.25rem+env(safe-area-inset-bottom))] z-50 flex w-[calc(100vw-2rem)] max-w-sm flex-col gap-2 md:right-6 md:bottom-24"
       >
         <AnimatePresence initial={false}>
           {toasts.map((toast) => {

@@ -25,15 +25,15 @@ export type MagneticButtonProps = ButtonProps | AnchorProps;
 
 const variantClasses: Record<Variant, string> = {
   primary:
-    'bg-emerald-deep text-ivory hover:bg-emerald-hover active:scale-[0.98] border border-emerald-deep shadow-sm',
+    'bg-emerald-deep text-ivory hover:bg-emerald-hover active:scale-[0.98] border border-emerald-deep shadow-[0_1px_2px_rgba(20,54,43,0.12)]',
   gold:
-    'bg-gold text-charcoal hover:bg-[#b89242] active:scale-[0.98] border border-gold font-semibold shadow-sm',
+    'bg-gold text-charcoal hover:bg-[#b89242] active:scale-[0.98] border border-gold font-semibold shadow-[0_1px_2px_rgba(20,54,43,0.12)]',
   outline:
     'bg-transparent text-emerald-deep border border-border-control hover:bg-ivory-surface active:scale-[0.98]',
 };
 
 const baseClasses =
-  'inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md px-5 py-2.5 text-sm font-semibold transition-colors disabled:opacity-50 disabled:pointer-events-none';
+  'inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md px-5 py-2.5 text-sm font-semibold tracking-[0.01em] transition-colors disabled:opacity-50 disabled:pointer-events-none';
 
 export function MagneticButton(props: MagneticButtonProps) {
   const {

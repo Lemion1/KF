@@ -25,30 +25,30 @@ interface OrderStep {
 const orderSteps: OrderStep[] = [
   {
     number: '01',
-    title: 'Pilih Model Papan',
+    title: 'Pilih jenis papan',
     description:
-      'Tentukan format Papan Single, Gandeng 2, atau Gandeng 3 dari katalog sesuai kategori acara dan anggaran.',
+      'Tentukan Papan Bunga Suyok (mulai Rp 300.000) atau Styrofoam (mulai Rp 500.000) dari koleksi sample.',
     icon: LayoutGrid,
   },
   {
     number: '02',
-    title: 'Kirim Teks & Logo via WA',
+    title: 'Kirim detail via WA',
     description:
-      'Kirim nama penerima, ucapan, pengirim atau instansi, file logo (jika ada), serta kota tujuan, alamat, dan jam kirim.',
+      'Sampaikan teks ucapan, nama penerima, pengirim, file logo (jika ada), alamat, dan jam kirim.',
     icon: Send,
   },
   {
     number: '03',
-    title: 'Konfirmasi & Pembayaran',
+    title: 'Konfirmasi pesanan',
     description:
-      'Admin mengecek jadwal pengiriman tercepat, mengonfirmasi total biaya termasuk ongkir, lalu memproses pesanan.',
+      'Admin mengecek ulang ejaan nama lalu mengonfirmasi total biaya dan jadwal kirim tercepat.',
     icon: CheckCircle2,
   },
   {
     number: '04',
-    title: 'Proses Cepat & Foto Bukti',
+    title: 'Terima foto bukti',
     description:
-      'Anda menerima foto hasil jadi sebelum kirim dan foto ulang setelah papan terpasang di lokasi acara, baik di Pekanbaru maupun kota tujuan lainnya.',
+      'Anda menerima foto hasil jadi di workshop dan foto ulang setelah papan berdiri di lokasi.',
     icon: Camera,
   },
 ];
@@ -93,62 +93,37 @@ export function OrderFlowSection() {
       id="cara-pesan"
       ref={sectionRef}
       aria-labelledby="cara-pesan-heading"
-      className="relative scroll-mt-20 overflow-hidden bg-emerald-deep py-16 text-ivory md:py-24"
+      className="relative scroll-mt-20 bg-emerald-deep py-20 text-ivory md:py-28"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -right-24 h-96 w-96 rounded-full opacity-35"
-        style={{
-          background:
-            'radial-gradient(circle, rgba(200, 162, 82, 0.35) 0%, rgba(200, 162, 82, 0) 70%)',
-        }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 -left-20 h-96 w-96 rounded-full opacity-35"
-        style={{
-          background:
-            'radial-gradient(circle, rgba(250, 249, 246, 0.16) 0%, rgba(250, 249, 246, 0) 70%)',
-        }}
-      />
       <div className="relative z-10 mx-auto max-w-6xl px-5">
         <div className="max-w-2xl">
-          <p className="text-sm font-semibold text-gold">Cara Pemesanan</p>
+          <p className="text-sm font-semibold text-gold">Alur Pemesanan</p>
           <h2
             id="cara-pesan-heading"
             className="mt-2 font-serif text-3xl leading-tight font-semibold text-ivory sm:text-4xl"
           >
-            Empat Langkah Ringkas Dari Pesan Hingga Terpasang
+            Empat Langkah Ringkas
           </h2>
           <p className="mt-3 text-base leading-relaxed text-ivory/85">
-            Proses pemesanan dirancang langsung lewat WhatsApp agar order mendadak di siang maupun
-            tengah malam tetap tertangani cepat.
+            Pemesanan langsung lewat WhatsApp agar acara terjadwal maupun mendadak tertangani
+            dengan tenang.
           </p>
         </div>
 
-        <ol ref={stepsRef} className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-          {orderSteps.map((step, index) => {
+        <ol ref={stepsRef} className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+          {orderSteps.map((step) => {
             const Icon = step.icon;
             return (
               <li
                 key={step.number}
-                className="glass-dark-card relative flex flex-col rounded-xl p-6"
+                className="relative flex flex-col border-t border-gold/30 pt-6"
               >
                 <div className="flex items-center justify-between gap-3">
-                  <span className="font-serif text-lg font-semibold text-gold">
-                    Langkah {step.number}
+                  <span className="font-serif text-3xl font-normal text-gold tabular-nums">
+                    {step.number}
                   </span>
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-gold/35 bg-white/10 text-gold">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
-                  </span>
+                  <Icon className="h-4 w-4 text-gold/75" aria-hidden="true" />
                 </div>
-
-                {index < orderSteps.length - 1 && (
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute top-11 -right-5 hidden h-[1px] w-5 bg-gold/35 lg:block"
-                  />
-                )}
 
                 <h3 className="mt-5 font-serif text-xl font-semibold text-ivory">
                   {step.title}
@@ -164,23 +139,24 @@ export function OrderFlowSection() {
         <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-gold/25 pt-8 sm:flex-row sm:items-center">
           <div>
             <p className="text-sm font-semibold text-ivory">
-              Butuh kirim cepat di Pekanbaru atau kota lain di Indonesia?
+              Siap memesan untuk acara hari ini?
             </p>
             <p className="mt-1 text-xs text-ivory/80">
-              Admin siap koordinasikan pengiriman 24 jam lewat WhatsApp {siteConfig.whatsapp.display}.
+              Admin siaga 24 jam di WhatsApp {siteConfig.whatsapp.display} untuk Pekanbaru dan luar
+              kota.
             </p>
           </div>
 
           <MagneticButton
             as="a"
-            href={buildGeneralInquiryUrl('Konsultasi Cara Pesan')}
+            href={buildGeneralInquiryUrl('order-flow')}
             target="_blank"
             rel="noopener noreferrer"
             variant="gold"
             className="focus-on-dark"
           >
             <MessageCircle className="h-4 w-4" aria-hidden="true" />
-            Konsultasi & Pesan Sekarang
+            Pesan via WhatsApp
           </MagneticButton>
         </div>
       </div>

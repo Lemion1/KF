@@ -5,20 +5,21 @@ export interface NavLink {
 
 export const siteConfig = {
   brandName: 'Kaciow Florist',
-  brandTagline: 'Toko Papan Bunga Pekanbaru',
+  brandTagline: 'Florist Papan Bunga Premium Pekanbaru',
   shortDescription:
-    'Papan bunga single, gandeng 2, dan gandeng 3 dengan custom desain serta logo instansi. Kirim cepat di Pekanbaru dan seluruh kota Indonesia melalui jaringan partner florist, buka 24 jam setiap hari.',
+    'Papan Bunga Suyok mulai Rp 300.000 dan Styrofoam mulai Rp 500.000 dengan tampilan rapi dan elegan. Buka 24 jam untuk Pekanbaru hingga seluruh Indonesia.',
   address: {
     street: 'Jl. Paus, Tangkerang Tengah',
     district: 'Marpoyan Damai',
     city: 'Pekanbaru',
     province: 'Riau',
     full: 'Jl. Paus, Tangkerang Tengah, Marpoyan Damai, Pekanbaru, Riau',
+    plusCode: 'FCQQ+PG Tangkerang Tengah, Kota Pekanbaru, Riau',
   },
-  googleMapsUrl: 'https://maps.app.goo.gl/FyjGisYYqNgHgCSk9?g_st=ac',
-  // Fallback query embed focused on Jl. Paus, Tangkerang Tengah, Marpoyan Damai, Pekanbaru
+  googleMapsUrl: 'https://maps.app.goo.gl/5UgCAH64JpRTcbU77',
+  // Exact resolved pin and coordinates from https://maps.app.goo.gl/5UgCAH64JpRTcbU77
   googleMapsEmbedUrl:
-    'https://www.google.com/maps?q=Jl.+Paus,+Tangkerang+Tengah,+Marpoyan+Damai,+Pekanbaru,+Riau&output=embed',
+    'https://www.google.com/maps?q=Toko+Papan+Bunga+Pekanbaru+(Kaciow+Florist),+FCQQ%2BPG+Tangkerang+Tengah,+Kota+Pekanbaru,+Riau&ll=0.4893316,101.4388622&z=17&output=embed',
   operatingHours: 'Buka 24 Jam Setiap Hari (Melayani order mendadak / tengah malam)',
   operatingHoursShort: 'Buka 24 Jam Setiap Hari',
   whatsapp: {
@@ -35,19 +36,20 @@ export const siteConfig = {
   guaranteeSummary: 'Bukti foto hasil jadi sebelum kirim dan foto terpasang di lokasi.',
   navLinks: [
     { label: 'Katalog', href: '#katalog' },
-    { label: 'Cara Pesan', href: '#cara-pesan' },
     { label: 'Galeri', href: '#galeri' },
-    { label: 'Form Pesan', href: '#form-pesan' },
     { label: 'Testimoni', href: '#testimoni' },
+    { label: 'Cara Pesan', href: '#cara-pesan' },
+    { label: 'Form Pesan', href: '#form-pesan' },
     { label: 'FAQ', href: '#faq' },
     { label: 'Lokasi', href: '#lokasi' },
   ] satisfies NavLink[],
   marqueeItems: [
-    'BUKA 24 JAM',
-    'PAPAN SINGLE',
-    'PAPAN GANDENG 2 & 3',
+    'PAPAN BUNGA PREMIUM',
+    'SUYOK MULAI RP 300.000',
+    'STYROFOAM MULAI RP 500.000',
+    'BUKA 24 JAM SETIAP HARI',
     'CUSTOM LOGO INSTANSI',
-    'KIRIM PEKANBARU & SELURUH INDONESIA',
-    'BUKTI FOTO TERPASANG',
+    'BUKTI FOTO JADI & TERPASANG',
+    'PEKANBARU & SELURUH INDONESIA',
   ],
 } as const;

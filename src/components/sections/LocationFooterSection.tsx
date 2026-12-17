@@ -27,25 +27,25 @@ export function LocationSection() {
     <section
       id="lokasi"
       aria-labelledby="lokasi-heading"
-      className="scroll-mt-20 border-t border-border-subtle/70 py-16 md:py-24"
+      className="scroll-mt-20 border-t border-border-subtle/70 py-20 md:py-28"
     >
       <div className="mx-auto max-w-6xl px-5">
         <div className="max-w-2xl">
-          <p className="text-sm font-semibold text-gold-ink">Workshop & Area Layanan</p>
+          <p className="text-sm font-semibold text-gold-ink">Workshop</p>
           <h2
             id="lokasi-heading"
             className="mt-2 font-serif text-3xl leading-tight font-semibold text-charcoal sm:text-4xl"
           >
-            Lokasi Workshop di Marpoyan Damai, Pekanbaru
+            Marpoyan Damai, Pekanbaru
           </h2>
           <p className="mt-3 text-base leading-relaxed text-charcoal-muted">
-            Workshop kami di Jl. Paus menjadi pusat pengerjaan area Pekanbaru sekaligus pusat
-            koordinasi pengiriman papan bunga ke seluruh kota di Indonesia via WhatsApp 24 jam.
+            Pusat pengerjaan area Pekanbaru di Jl. Paus dan koordinasi pengiriman ke seluruh
+            Indonesia via WhatsApp 24 jam.
           </p>
         </div>
 
         <div className="mt-10 grid items-stretch gap-8 lg:grid-cols-12">
-          <div className="glass-surface flex flex-col justify-between rounded-xl p-6 sm:p-8 lg:col-span-5">
+          <div className="editorial-card flex flex-col justify-between rounded-xl p-6 sm:p-8 lg:col-span-5">
             <div className="space-y-6">
               <div className="flex items-start gap-3.5">
                 <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/75 bg-ivory/80 text-emerald-deep">
@@ -57,6 +57,9 @@ export function LocationSection() {
                   </h3>
                   <p className="mt-1 text-sm leading-relaxed text-charcoal-muted">
                     {siteConfig.address.full}
+                  </p>
+                  <p className="mt-1 text-xs font-medium text-gold-ink">
+                    Titik Maps: {siteConfig.address.plusCode}
                   </p>
                 </div>
               </div>
@@ -133,10 +136,10 @@ export function LocationSection() {
             </div>
           </div>
 
-          <div className="glass-surface aspect-[4/3] overflow-hidden rounded-xl p-2 sm:aspect-[16/10] lg:col-span-7 lg:aspect-auto lg:min-h-[380px]">
+          <div className="editorial-card aspect-[4/3] overflow-hidden rounded-xl p-2 sm:aspect-[16/10] lg:col-span-7 lg:aspect-auto lg:min-h-[380px]">
             <iframe
               src={siteConfig.googleMapsEmbedUrl}
-              title="Peta lokasi Kaciow Florist di Jl. Paus, Tangkerang Tengah, Marpoyan Damai, Pekanbaru"
+              title="Peta lokasi Kaciow Florist di FCQQ+PG Tangkerang Tengah, Kota Pekanbaru, Riau"
               width="800"
               height="500"
               loading="lazy"
